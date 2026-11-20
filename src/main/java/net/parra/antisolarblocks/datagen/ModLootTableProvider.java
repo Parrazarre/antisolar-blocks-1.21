@@ -44,7 +44,8 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         addDrop(ModBlocks.LARGE_BUSH);
         addCamouflagedPottedPlantDrops(ModBlocks.CAMOUFLAGED_POTTED_LARGE_BUSH);
         addDrop(ModBlocks.LARGE_DRY_BUSH);
-        addDrop(ModBlocks.TALL_WHITE_PAMPAS_GRASS);
+        addDrop(ModBlocks.TALL_WHITE_PAMPAS_GRASS, dropsWithShears(ModBlocks.WHITE_PAMPAS_GRASS));
+        addDrop(ModBlocks.TALL_WHITE_PAMPAS_GRASS, dropsWithSilkTouch(ModBlocks.WHITE_PAMPAS_GRASS));
         addDrop(ModBlocks.WHITE_PAMPAS_GRASS);
         addDrop(ModBlocks.WEAVERS_BROOM);
         addDrop(ModBlocks.DARK_WILD_GRASS);
