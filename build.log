@@ -1,0 +1,782 @@
+Reusing configuration cache.
+> Task :validateAccessWidener NO-SOURCE
+> Task :processClientResources NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :sourcesJar UP-TO-DATE
+> Task :processIncludeJars
+> Task :processResources UP-TO-DATE
+
+> Task :compileJava
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\BambooBlockPlacementMixin.java:16: error: Mixin has no targets
+@Mixin(BambooBlock.class)
+^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\BambooMixin.java:18: error: Mixin has no targets
+@Mixin({BambooBlock.class, BambooShootBlock.class})
+^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\BigDripleafBlockMixin.java:16: error: Mixin has no targets
+@Mixin(BigDripleafBlock.class)
+^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\CactusBlockMixin.java:19: error: Mixin has no targets
+@Mixin(CactusBlock.class)
+^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\MushroomPlantBlockMixin.java:16: error: Mixin has no targets
+@Mixin(MushroomPlantBlock.class)
+^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\PlantBlockMixin.java:15: error: Mixin has no targets
+@Mixin(PlantBlock.class)
+^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\SmallDripleafBlockMixin.java:16: error: Mixin has no targets
+@Mixin(SmallDripleafBlock.class)
+^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\StructurePoolAccessor.java:13: error: Mixin has no targets
+@Mixin(StructurePool.class)
+^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\SugarCaneBlockMixin.java:17: error: Mixin has no targets
+@Mixin(SugarCaneBlock.class)
+^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\ExampleMixin.java:11: warning: Unable to determine descriptor for @Inject target method
+	@Inject(at = @At("HEAD"), method = "loadWorld")
+	^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\ExampleMixin.java:11: error: Multi-target reference conflict for @Inject target loadWorld: []
+	@Inject(at = @At("HEAD"), method = "loadWorld")
+	^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocks.java:10: error: package net.minecraft.block does not exist
+import net.minecraft.block.Blocks;
+                          ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocks.java:11: error: package net.minecraft.item does not exist
+import net.minecraft.item.ItemStack;
+                         ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocks.java:12: error: package net.minecraft.item does not exist
+import net.minecraft.item.Items;
+                         ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocks.java:13: error: cannot find symbol
+import net.minecraft.util.Identifier;
+                         ^
+  symbol:   class Identifier
+  location: package net.minecraft.util
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocks.java:14: error: package net.minecraft.village does not exist
+import net.minecraft.village.TradeOffer;
+                            ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocks.java:15: error: package net.minecraft.village does not exist
+import net.minecraft.village.TradedItem;
+                            ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocks.java:37: error: cannot find symbol
+	public static Identifier id(String path) {
+	              ^
+  symbol:   class Identifier
+  location: class AntisolarBlocks
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:4: error: package net.fabricmc.fabric.api.blockrenderlayer.v1 does not exist
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+                                                  ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:5: error: package net.fabricmc.fabric.api.client.particle.v1 does not exist
+import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
+                                                 ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:6: error: package net.fabricmc.fabric.api.client.rendering.v1 does not exist
+import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+                                                  ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:7: error: package net.fabricmc.fabric.api.client.rendering.v1 does not exist
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+                                                  ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:8: error: package net.minecraft.block does not exist
+import net.minecraft.block.BlockState;
+                          ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:9: error: package net.minecraft.client does not exist
+import net.minecraft.client.MinecraftClient;
+                           ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:10: error: package net.minecraft.client.color.world does not exist
+import net.minecraft.client.color.world.BiomeColors;
+                                       ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:11: error: package net.minecraft.client.gui.screen.ingame does not exist
+import net.minecraft.client.gui.screen.ingame.HandledScreens;
+                                             ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:12: error: package net.minecraft.client.render does not exist
+import net.minecraft.client.render.RenderLayer;
+                                  ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:13: error: package net.minecraft.client.render.block.entity does not exist
+import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
+                                               ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:14: error: package net.minecraft.client.render.entity does not exist
+import net.minecraft.client.render.entity.FlyingItemEntityRenderer;
+                                         ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:15: error: package net.minecraft.item does not exist
+import net.minecraft.item.BlockItem;
+                         ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:16: error: package net.minecraft.world.biome does not exist
+import net.minecraft.world.biome.FoliageColors;
+                                ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:17: error: package net.minecraft.world.biome does not exist
+import net.minecraft.world.biome.GrassColors;
+                                ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksDataGenerator.java:5: error: package net.minecraft.registry does not exist
+import net.minecraft.registry.RegistryBuilder;
+                             ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksDataGenerator.java:6: error: package net.minecraft.registry does not exist
+import net.minecraft.registry.RegistryKeys;
+                             ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksDataGenerator.java:26: error: cannot find symbol
+	public void buildRegistry(RegistryBuilder registryBuilder) {
+	                          ^
+  symbol:   class RegistryBuilder
+  location: class AntisolarBlocksDataGenerator
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:4: error: package net.minecraft.block.enums does not exist
+import net.minecraft.block.enums.DoubleBlockHalf;
+                                ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:5: error: package net.minecraft.entity does not exist
+import net.minecraft.entity.LivingEntity;
+                           ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:6: error: package net.minecraft.fluid does not exist
+import net.minecraft.fluid.FluidState;
+                          ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:7: error: package net.minecraft.fluid does not exist
+import net.minecraft.fluid.Fluids;
+                          ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:8: error: package net.minecraft.item does not exist
+import net.minecraft.item.ItemPlacementContext;
+                         ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:9: error: package net.minecraft.item does not exist
+import net.minecraft.item.ItemStack;
+                         ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:10: error: package net.minecraft.registry.tag does not exist
+import net.minecraft.registry.tag.BlockTags;
+                                 ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:11: error: package net.minecraft.state does not exist
+import net.minecraft.state.StateManager;
+                          ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:12: error: package net.minecraft.state.property does not exist
+import net.minecraft.state.property.BooleanProperty;
+                                   ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:13: error: package net.minecraft.state.property does not exist
+import net.minecraft.state.property.Properties;
+                                   ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:14: error: package net.minecraft.util.math does not exist
+import net.minecraft.util.math.BlockPos;
+                              ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:15: error: package net.minecraft.util.math does not exist
+import net.minecraft.util.math.Direction;
+                              ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:16: error: cannot find symbol
+import net.minecraft.world.BlockView;
+                          ^
+  symbol:   class BlockView
+  location: package net.minecraft.world
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:17: error: cannot find symbol
+import net.minecraft.world.World;
+                          ^
+  symbol:   class World
+  location: package net.minecraft.world
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:18: error: cannot find symbol
+import net.minecraft.world.WorldAccess;
+                          ^
+  symbol:   class WorldAccess
+  location: package net.minecraft.world
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:21: error: cannot find symbol
+public class AmphibiousTallPlantBlock extends TallFlowerBlock {
+                                              ^
+  symbol: class TallFlowerBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:22: error: cannot find symbol
+    private static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
+                         ^
+  symbol:   class BooleanProperty
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:24: error: cannot find symbol
+    public AmphibiousTallPlantBlock(Settings settings) {
+                                    ^
+  symbol:   class Settings
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:32: error: cannot find symbol
+    protected boolean canPlantOnTop(BlockState floor, BlockView world, BlockPos pos) {
+                                    ^
+  symbol:   class BlockState
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:32: error: cannot find symbol
+    protected boolean canPlantOnTop(BlockState floor, BlockView world, BlockPos pos) {
+                                                      ^
+  symbol:   class BlockView
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:32: error: cannot find symbol
+    protected boolean canPlantOnTop(BlockState floor, BlockView world, BlockPos pos) {
+                                                                       ^
+  symbol:   class BlockPos
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:39: error: cannot find symbol
+    public BlockState getPlacementState(ItemPlacementContext ctx) {
+                                        ^
+  symbol:   class ItemPlacementContext
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:39: error: cannot find symbol
+    public BlockState getPlacementState(ItemPlacementContext ctx) {
+           ^
+  symbol:   class BlockState
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:47: error: cannot find symbol
+    public void onPlaced(World world, BlockPos pos, BlockState state, LivingEntity placer, ItemStack itemStack) {
+                         ^
+  symbol:   class World
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:47: error: cannot find symbol
+    public void onPlaced(World world, BlockPos pos, BlockState state, LivingEntity placer, ItemStack itemStack) {
+                                      ^
+  symbol:   class BlockPos
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:47: error: cannot find symbol
+    public void onPlaced(World world, BlockPos pos, BlockState state, LivingEntity placer, ItemStack itemStack) {
+                                                    ^
+  symbol:   class BlockState
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:47: error: cannot find symbol
+    public void onPlaced(World world, BlockPos pos, BlockState state, LivingEntity placer, ItemStack itemStack) {
+                                                                      ^
+  symbol:   class LivingEntity
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:47: error: cannot find symbol
+    public void onPlaced(World world, BlockPos pos, BlockState state, LivingEntity placer, ItemStack itemStack) {
+                                                                                           ^
+  symbol:   class ItemStack
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:57: error: cannot find symbol
+    protected FluidState getFluidState(BlockState state) {
+                                       ^
+  symbol:   class BlockState
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:57: error: cannot find symbol
+    protected FluidState getFluidState(BlockState state) {
+              ^
+  symbol:   class FluidState
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:63: error: cannot find symbol
+            BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos
+            ^
+  symbol:   class BlockState
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:63: error: cannot find symbol
+            BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos
+                              ^
+  symbol:   class Direction
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:63: error: cannot find symbol
+            BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos
+                                                   ^
+  symbol:   class BlockState
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:63: error: cannot find symbol
+            BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos
+                                                                             ^
+  symbol:   class WorldAccess
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:63: error: cannot find symbol
+            BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos
+                                                                                                ^
+  symbol:   class BlockPos
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:63: error: cannot find symbol
+            BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos
+                                                                                                              ^
+  symbol:   class BlockPos
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:62: error: cannot find symbol
+    protected BlockState getStateForNeighborUpdate(
+              ^
+  symbol:   class BlockState
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:73: error: package StateManager does not exist
+    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+                                                ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:73: error: cannot find symbol
+    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+                                                         ^
+  symbol:   class Block
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:73: error: cannot find symbol
+    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+                                                                ^
+  symbol:   class BlockState
+  location: class AmphibiousTallPlantBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:3: error: package net.minecraft.block does not exist
+import net.minecraft.block.*;
+^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:5: error: package net.minecraft.entity does not exist
+import net.minecraft.entity.EquipmentSlot;
+                           ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:6: error: package net.minecraft.entity.player does not exist
+import net.minecraft.entity.player.PlayerEntity;
+                                  ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:7: error: package net.minecraft.fluid does not exist
+import net.minecraft.fluid.Fluid;
+                          ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:8: error: package net.minecraft.fluid does not exist
+import net.minecraft.fluid.FluidState;
+                          ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:9: error: package net.minecraft.fluid does not exist
+import net.minecraft.fluid.Fluids;
+                          ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:10: error: package net.minecraft.item does not exist
+import net.minecraft.item.Equipment;
+                         ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:11: error: package net.minecraft.item does not exist
+import net.minecraft.item.Item;
+                         ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:12: error: package net.minecraft.item does not exist
+import net.minecraft.item.ItemPlacementContext;
+                         ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:13: error: package net.minecraft.item does not exist
+import net.minecraft.item.ItemStack;
+                         ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:14: error: package net.minecraft.item.tooltip does not exist
+import net.minecraft.item.tooltip.TooltipType;
+                                 ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:15: error: package net.minecraft.state does not exist
+import net.minecraft.state.StateManager;
+                          ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:16: error: package net.minecraft.state.property does not exist
+import net.minecraft.state.property.BooleanProperty;
+                                   ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:17: error: package net.minecraft.state.property does not exist
+import net.minecraft.state.property.Properties;
+                                   ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:18: error: package net.minecraft.text does not exist
+import net.minecraft.text.Text;
+                         ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:19: error: package net.minecraft.util.math does not exist
+import net.minecraft.util.math.BlockPos;
+                              ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:20: error: package net.minecraft.util.math does not exist
+import net.minecraft.util.math.Direction;
+                              ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:21: error: package net.minecraft.util.shape does not exist
+import net.minecraft.util.shape.VoxelShape;
+                               ^
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:22: error: cannot find symbol
+import net.minecraft.world.BlockView;
+                          ^
+  symbol:   class BlockView
+  location: package net.minecraft.world
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:23: error: cannot find symbol
+import net.minecraft.world.WorldAccess;
+                          ^
+  symbol:   class WorldAccess
+  location: package net.minecraft.world
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:28: error: cannot find symbol
+public class AxolotlBlock extends HorizontalFacingBlock implements Equipment, Waterloggable {
+                                  ^
+  symbol: class HorizontalFacingBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:28: error: cannot find symbol
+public class AxolotlBlock extends HorizontalFacingBlock implements Equipment, Waterloggable {
+                                                                   ^
+  symbol: class Equipment
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:28: error: cannot find symbol
+public class AxolotlBlock extends HorizontalFacingBlock implements Equipment, Waterloggable {
+                                                                              ^
+  symbol: class Waterloggable
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:30: error: cannot find symbol
+    public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
+                        ^
+  symbol:   class BooleanProperty
+  location: class AxolotlBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:32: error: cannot find symbol
+    protected static final VoxelShape Z_AXIS_SHAPE = Block.createCuboidShape(4.0, 0.0, 2.0, 12.0, 4.0, 14.0);
+                           ^
+  symbol:   class VoxelShape
+  location: class AxolotlBlock
+D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:33: error: cannot find symbol
+    protected static final VoxelShape X_AXIS_SHAPE = Block.createCuboidShape(2.0, 0.0, 4.0, 14.0, 4.0, 12.0);
+                           ^
+  symbol:   class VoxelShape
+  location: class AxolotlBlock
+100 errors
+1 warning
+
+> Task :compileJava FAILED
+> Task :remapSourcesJar
+
+[Incubating] Problems report is available at: file:///D:/Minecraft%20Modding/version/antisolar-blocks-1.21.1/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\BambooBlockPlacementMixin.java:16: error: Mixin has no targets
+  @Mixin(BambooBlock.class)
+  ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\BambooMixin.java:18: error: Mixin has no targets
+  @Mixin({BambooBlock.class, BambooShootBlock.class})
+  ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\BigDripleafBlockMixin.java:16: error: Mixin has no targets
+  @Mixin(BigDripleafBlock.class)
+  ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\CactusBlockMixin.java:19: error: Mixin has no targets
+  @Mixin(CactusBlock.class)
+  ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\MushroomPlantBlockMixin.java:16: error: Mixin has no targets
+  @Mixin(MushroomPlantBlock.class)
+  ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\PlantBlockMixin.java:15: error: Mixin has no targets
+  @Mixin(PlantBlock.class)
+  ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\SmallDripleafBlockMixin.java:16: error: Mixin has no targets
+  @Mixin(SmallDripleafBlock.class)
+  ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\StructurePoolAccessor.java:13: error: Mixin has no targets
+  @Mixin(StructurePool.class)
+  ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\SugarCaneBlockMixin.java:17: error: Mixin has no targets
+  @Mixin(SugarCaneBlock.class)
+  ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\ExampleMixin.java:11: error: Multi-target reference conflict for @Inject target loadWorld: []
+  	@Inject(at = @At("HEAD"), method = "loadWorld")
+  	^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\mixin\ExampleMixin.java:11: warning: Unable to determine descriptor for @Inject target method
+  	@Inject(at = @At("HEAD"), method = "loadWorld")
+  	^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocks.java:10: error: package net.minecraft.block does not exist
+  import net.minecraft.block.Blocks;
+                            ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocks.java:11: error: package net.minecraft.item does not exist
+  import net.minecraft.item.ItemStack;
+                           ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocks.java:12: error: package net.minecraft.item does not exist
+  import net.minecraft.item.Items;
+                           ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocks.java:14: error: package net.minecraft.village does not exist
+  import net.minecraft.village.TradeOffer;
+                              ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocks.java:15: error: package net.minecraft.village does not exist
+  import net.minecraft.village.TradedItem;
+                              ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:4: error: package net.fabricmc.fabric.api.blockrenderlayer.v1 does not exist
+  import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+                                                    ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:5: error: package net.fabricmc.fabric.api.client.particle.v1 does not exist
+  import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
+                                                   ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:6: error: package net.fabricmc.fabric.api.client.rendering.v1 does not exist
+  import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+                                                    ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:7: error: package net.fabricmc.fabric.api.client.rendering.v1 does not exist
+  import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+                                                    ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:8: error: package net.minecraft.block does not exist
+  import net.minecraft.block.BlockState;
+                            ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:9: error: package net.minecraft.client does not exist
+  import net.minecraft.client.MinecraftClient;
+                             ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:10: error: package net.minecraft.client.color.world does not exist
+  import net.minecraft.client.color.world.BiomeColors;
+                                         ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:11: error: package net.minecraft.client.gui.screen.ingame does not exist
+  import net.minecraft.client.gui.screen.ingame.HandledScreens;
+                                               ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:12: error: package net.minecraft.client.render does not exist
+  import net.minecraft.client.render.RenderLayer;
+                                    ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:13: error: package net.minecraft.client.render.block.entity does not exist
+  import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
+                                                 ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:14: error: package net.minecraft.client.render.entity does not exist
+  import net.minecraft.client.render.entity.FlyingItemEntityRenderer;
+                                           ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:15: error: package net.minecraft.item does not exist
+  import net.minecraft.item.BlockItem;
+                           ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:16: error: package net.minecraft.world.biome does not exist
+  import net.minecraft.world.biome.FoliageColors;
+                                  ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksClient.java:17: error: package net.minecraft.world.biome does not exist
+  import net.minecraft.world.biome.GrassColors;
+                                  ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksDataGenerator.java:5: error: package net.minecraft.registry does not exist
+  import net.minecraft.registry.RegistryBuilder;
+                               ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksDataGenerator.java:6: error: package net.minecraft.registry does not exist
+  import net.minecraft.registry.RegistryKeys;
+                               ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:4: error: package net.minecraft.block.enums does not exist
+  import net.minecraft.block.enums.DoubleBlockHalf;
+                                  ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:5: error: package net.minecraft.entity does not exist
+  import net.minecraft.entity.LivingEntity;
+                             ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:6: error: package net.minecraft.fluid does not exist
+  import net.minecraft.fluid.FluidState;
+                            ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:7: error: package net.minecraft.fluid does not exist
+  import net.minecraft.fluid.Fluids;
+                            ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:8: error: package net.minecraft.item does not exist
+  import net.minecraft.item.ItemPlacementContext;
+                           ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:9: error: package net.minecraft.item does not exist
+  import net.minecraft.item.ItemStack;
+                           ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:10: error: package net.minecraft.registry.tag does not exist
+  import net.minecraft.registry.tag.BlockTags;
+                                   ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:11: error: package net.minecraft.state does not exist
+  import net.minecraft.state.StateManager;
+                            ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:12: error: package net.minecraft.state.property does not exist
+  import net.minecraft.state.property.BooleanProperty;
+                                     ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:13: error: package net.minecraft.state.property does not exist
+  import net.minecraft.state.property.Properties;
+                                     ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:14: error: package net.minecraft.util.math does not exist
+  import net.minecraft.util.math.BlockPos;
+                                ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:15: error: package net.minecraft.util.math does not exist
+  import net.minecraft.util.math.Direction;
+                                ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:73: error: package StateManager does not exist
+      protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+                                                  ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:3: error: package net.minecraft.block does not exist
+  import net.minecraft.block.*;
+  ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:5: error: package net.minecraft.entity does not exist
+  import net.minecraft.entity.EquipmentSlot;
+                             ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:6: error: package net.minecraft.entity.player does not exist
+  import net.minecraft.entity.player.PlayerEntity;
+                                    ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:7: error: package net.minecraft.fluid does not exist
+  import net.minecraft.fluid.Fluid;
+                            ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:8: error: package net.minecraft.fluid does not exist
+  import net.minecraft.fluid.FluidState;
+                            ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:9: error: package net.minecraft.fluid does not exist
+  import net.minecraft.fluid.Fluids;
+                            ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:10: error: package net.minecraft.item does not exist
+  import net.minecraft.item.Equipment;
+                           ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:11: error: package net.minecraft.item does not exist
+  import net.minecraft.item.Item;
+                           ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:12: error: package net.minecraft.item does not exist
+  import net.minecraft.item.ItemPlacementContext;
+                           ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:13: error: package net.minecraft.item does not exist
+  import net.minecraft.item.ItemStack;
+                           ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:14: error: package net.minecraft.item.tooltip does not exist
+  import net.minecraft.item.tooltip.TooltipType;
+                                   ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:15: error: package net.minecraft.state does not exist
+  import net.minecraft.state.StateManager;
+                            ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:16: error: package net.minecraft.state.property does not exist
+  import net.minecraft.state.property.BooleanProperty;
+                                     ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:17: error: package net.minecraft.state.property does not exist
+  import net.minecraft.state.property.Properties;
+                                     ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:18: error: package net.minecraft.text does not exist
+  import net.minecraft.text.Text;
+                           ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:19: error: package net.minecraft.util.math does not exist
+  import net.minecraft.util.math.BlockPos;
+                                ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:20: error: package net.minecraft.util.math does not exist
+  import net.minecraft.util.math.Direction;
+                                ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:21: error: package net.minecraft.util.shape does not exist
+  import net.minecraft.util.shape.VoxelShape;
+                                 ^
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocks.java:13: error: cannot find symbol
+  import net.minecraft.util.Identifier;
+                           ^
+    symbol:   class Identifier
+    location: package net.minecraft.util
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocks.java:37: error: cannot find symbol
+  	public static Identifier id(String path) {
+  	              ^
+    symbol:   class Identifier
+    location: class AntisolarBlocks
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\AntisolarBlocksDataGenerator.java:26: error: cannot find symbol
+  	public void buildRegistry(RegistryBuilder registryBuilder) {
+  	                          ^
+    symbol:   class RegistryBuilder
+    location: class AntisolarBlocksDataGenerator
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:16: error: cannot find symbol
+  import net.minecraft.world.BlockView;
+                            ^
+    symbol:   class BlockView
+    location: package net.minecraft.world
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:17: error: cannot find symbol
+  import net.minecraft.world.World;
+                            ^
+    symbol:   class World
+    location: package net.minecraft.world
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:18: error: cannot find symbol
+  import net.minecraft.world.WorldAccess;
+                            ^
+    symbol:   class WorldAccess
+    location: package net.minecraft.world
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:22: error: cannot find symbol
+      private static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
+                           ^
+    symbol:   class BooleanProperty
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:24: error: cannot find symbol
+      public AmphibiousTallPlantBlock(Settings settings) {
+                                      ^
+    symbol:   class Settings
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:32: error: cannot find symbol
+      protected boolean canPlantOnTop(BlockState floor, BlockView world, BlockPos pos) {
+                                      ^
+    symbol:   class BlockState
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:32: error: cannot find symbol
+      protected boolean canPlantOnTop(BlockState floor, BlockView world, BlockPos pos) {
+                                                        ^
+    symbol:   class BlockView
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:32: error: cannot find symbol
+      protected boolean canPlantOnTop(BlockState floor, BlockView world, BlockPos pos) {
+                                                                         ^
+    symbol:   class BlockPos
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:39: error: cannot find symbol
+      public BlockState getPlacementState(ItemPlacementContext ctx) {
+                                          ^
+    symbol:   class ItemPlacementContext
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:39: error: cannot find symbol
+      public BlockState getPlacementState(ItemPlacementContext ctx) {
+             ^
+    symbol:   class BlockState
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:47: error: cannot find symbol
+      public void onPlaced(World world, BlockPos pos, BlockState state, LivingEntity placer, ItemStack itemStack) {
+                           ^
+    symbol:   class World
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:47: error: cannot find symbol
+      public void onPlaced(World world, BlockPos pos, BlockState state, LivingEntity placer, ItemStack itemStack) {
+                                        ^
+    symbol:   class BlockPos
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:47: error: cannot find symbol
+      public void onPlaced(World world, BlockPos pos, BlockState state, LivingEntity placer, ItemStack itemStack) {
+                                                      ^
+    symbol:   class BlockState
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:47: error: cannot find symbol
+      public void onPlaced(World world, BlockPos pos, BlockState state, LivingEntity placer, ItemStack itemStack) {
+                                                                        ^
+    symbol:   class LivingEntity
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:47: error: cannot find symbol
+      public void onPlaced(World world, BlockPos pos, BlockState state, LivingEntity placer, ItemStack itemStack) {
+                                                                                             ^
+    symbol:   class ItemStack
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:57: error: cannot find symbol
+      protected FluidState getFluidState(BlockState state) {
+                                         ^
+    symbol:   class BlockState
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:57: error: cannot find symbol
+      protected FluidState getFluidState(BlockState state) {
+                ^
+    symbol:   class FluidState
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:63: error: cannot find symbol
+              BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos
+              ^
+    symbol:   class BlockState
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:63: error: cannot find symbol
+              BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos
+                                ^
+    symbol:   class Direction
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:63: error: cannot find symbol
+              BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos
+                                                     ^
+    symbol:   class BlockState
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:63: error: cannot find symbol
+              BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos
+                                                                               ^
+    symbol:   class WorldAccess
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:63: error: cannot find symbol
+              BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos
+                                                                                                  ^
+    symbol:   class BlockPos
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:63: error: cannot find symbol
+              BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos
+                                                                                                                ^
+    symbol:   class BlockPos
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:62: error: cannot find symbol
+      protected BlockState getStateForNeighborUpdate(
+                ^
+    symbol:   class BlockState
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:73: error: cannot find symbol
+      protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+                                                           ^
+    symbol:   class Block
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:73: error: cannot find symbol
+      protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+                                                                  ^
+    symbol:   class BlockState
+    location: class AmphibiousTallPlantBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:22: error: cannot find symbol
+  import net.minecraft.world.BlockView;
+                            ^
+    symbol:   class BlockView
+    location: package net.minecraft.world
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:23: error: cannot find symbol
+  import net.minecraft.world.WorldAccess;
+                            ^
+    symbol:   class WorldAccess
+    location: package net.minecraft.world
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:30: error: cannot find symbol
+      public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
+                          ^
+    symbol:   class BooleanProperty
+    location: class AxolotlBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:32: error: cannot find symbol
+      protected static final VoxelShape Z_AXIS_SHAPE = Block.createCuboidShape(4.0, 0.0, 2.0, 12.0, 4.0, 14.0);
+                             ^
+    symbol:   class VoxelShape
+    location: class AxolotlBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:33: error: cannot find symbol
+      protected static final VoxelShape X_AXIS_SHAPE = Block.createCuboidShape(2.0, 0.0, 4.0, 14.0, 4.0, 12.0);
+                             ^
+    symbol:   class VoxelShape
+    location: class AxolotlBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AmphibiousTallPlantBlock.java:21: error: cannot find symbol
+  public class AmphibiousTallPlantBlock extends TallFlowerBlock {
+                                                ^
+    symbol: class TallFlowerBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:28: error: cannot find symbol
+  public class AxolotlBlock extends HorizontalFacingBlock implements Equipment, Waterloggable {
+                                    ^
+    symbol: class HorizontalFacingBlock
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:28: error: cannot find symbol
+  public class AxolotlBlock extends HorizontalFacingBlock implements Equipment, Waterloggable {
+                                                                     ^
+    symbol: class Equipment
+  D:\Minecraft Modding\version\antisolar-blocks-1.21.1\src\main\java\net\parra\antisolarblocks\block\custom\AxolotlBlock.java:28: error: cannot find symbol
+  public class AxolotlBlock extends HorizontalFacingBlock implements Equipment, Waterloggable {
+                                                                                ^
+    symbol: class Waterloggable
+  100 errors
+  1 warning
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 24s
+5 actionable tasks: 3 executed, 2 up-to-date
+Configuration cache entry reused.
