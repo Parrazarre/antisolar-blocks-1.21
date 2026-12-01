@@ -3,6 +3,7 @@ package net.parra.antisolarblocks.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
+import net.minecraft.block.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.RegistryWrapper;
@@ -418,6 +419,57 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModBlocks.PURPLE_HARDENED_KAOLINITE_CLAY.asItem())
                 .add(ModBlocks.MAGENTA_HARDENED_KAOLINITE_CLAY.asItem())
                 .add(ModBlocks.PINK_HARDENED_KAOLINITE_CLAY.asItem());
+
+        getOrCreateTagBuilder(ModTags.Items.KILN_CRAFT)
+        .add(ModBlocks.PERIDOTITE.asItem())
+        .add(ModBlocks.CHERT.asItem())
+        .add(ModBlocks.GNEISS.asItem())
+        .add(ModBlocks.GYPSUM_ALABASTER.asItem())
+        .add(ModBlocks.BLUESCHIST.asItem())
+        .add(ModBlocks.POTASSIUM_FELDSPAR.asItem())
+        .add(ModBlocks.HARZBURGITE.asItem())
+        .add(ModBlocks.ORTHOPYROXENE.asItem())
+        .add(ModBlocks.MIXED_SHALE.asItem())
+        .add(ModBlocks.ALBITE_FELDSPAR.asItem())
+        .add(ModBlocks.ANORTHITE_FELDSPAR.asItem())
+        .add(ModBlocks.TEPHRITE.asItem())
+        .add(ModBlocks.ARKOSE.asItem())
+        .add(ModBlocks.SODALITE.asItem())
+        .add(ModBlocks.PEGMATITE.asItem())
+        .add(ModBlocks.RAPAKIVI.asItem())
+        .add(ModBlocks.DUMORTIERITE.asItem())
+        .add(ModBlocks.GREENSCHIST.asItem())
+        .add(ModBlocks.RHYOLITE.asItem())
+        .add(ModBlocks.OOLITE.asItem())
+        .add(ModBlocks.PORPHYRY.asItem())
+        .add(ModBlocks.PIGEONITE.asItem())
+        .add(ModBlocks.KIMBERLITE.asItem())
+        .add(ModBlocks.TRAVERTINE.asItem())
+        .add(ModBlocks.TRACHYANDESITE.asItem())
+        .add(ModBlocks.PICRITE_BASALT.asItem())
+        .add(ModBlocks.CHLORAPATITE.asItem())
+        .add(ModBlocks.DACITE.asItem())
+        .add(ModBlocks.HYDROXYLAPATITE.asItem())
+        .add(ModBlocks.FOYAITE.asItem())
+        .add(ModBlocks.GABBRO.asItem())
+        .add(ModBlocks.ORTHOCLASE_FELDSPAR.asItem())
+        //--------------VANILLA------------
+        .add(Blocks.STONE.asItem())
+        .add(Blocks.COBBLESTONE.asItem())
+        .add(Blocks.GRANITE.asItem())
+        .add(Blocks.DIORITE.asItem())
+        .add(Blocks.ANDESITE.asItem())
+        .add(Blocks.DEEPSLATE.asItem())
+        .add(Blocks.COBBLED_DEEPSLATE.asItem())
+        .add(Blocks.TUFF.asItem())
+        .add(Blocks.SANDSTONE.asItem())
+        .add(Blocks.RED_SANDSTONE.asItem())
+        .add(Blocks.NETHERRACK.asItem())
+        .add(Blocks.BASALT.asItem())
+        .add(Blocks.SMOOTH_BASALT.asItem())
+        .add(Blocks.BLACKSTONE.asItem())
+        .add(Blocks.END_STONE.asItem())
+        .add(Blocks.CALCITE.asItem());
     }
     public class ModTags {
         public static class Items {
@@ -432,7 +484,9 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
             public static final TagKey<Item> MANGO_LOGS = createTag("mango_logs");
             public static final TagKey<Item> ANCIENT_BRICKS = createTag("ancient_bricks");
             public static final TagKey<Item> HARDENED_KAOLINITE_CLAY = createTag("hardened_kaolinite_clay");
+            public static final TagKey<Item> KILN_CRAFT = createTag("kiln_craft");
 
+            
             private static TagKey<Item> createTag(String name) {
                 return TagKey.of(RegistryKeys.ITEM, Identifier.of(AntisolarBlocks.MOD_ID, name));
             }

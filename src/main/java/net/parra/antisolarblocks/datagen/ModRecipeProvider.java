@@ -30,6 +30,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
     @Override
     public void generate(RecipeExporter exporter) {
 
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.POTTERY_KILN, 1)
+                .input('C', ModItems.COBBLE)
+                .input('R', ModItemTagProvider.ModTags.Items.KILN_CRAFT)
+                .pattern("CC")
+                .pattern("RR")
+                .pattern("RR")
+                .criterion(hasItem(ModItems.COBBLE), conditionsFromItem(ModItems.COBBLE))
+                .offerTo(exporter);
+
         offerChiseledBlockRecipe(exporter, RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_ACACIA_PLANKS, Blocks.ACACIA_SLAB);
         offerChiseledBlockRecipe(exporter, RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_BAMBOO_PLANKS, Blocks.BAMBOO_SLAB);
         offerChiseledBlockRecipe(exporter, RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_BIRCH_PLANKS, Blocks.BIRCH_SLAB);
