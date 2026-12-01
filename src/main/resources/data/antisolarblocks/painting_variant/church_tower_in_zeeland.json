@@ -1,5 +1,13 @@
 {
   "asset_id": "antisolarblocks:church_tower_in_zeeland",
   "height": 3,
-  "width": 2
+  "width": 2,
+  "title": {
+    "text": "Church Tower in Zeeland",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "Piet Mondrian",
+    "color": "gray"
+  }
 }

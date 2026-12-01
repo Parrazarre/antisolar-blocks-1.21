@@ -1,5 +1,13 @@
 {
   "asset_id": "antisolarblocks:dummy",
   "height": 2,
-  "width": 4
+  "width": 4,
+  "title": {
+    "text": "Dummy",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "Portishead",
+    "color": "gray"
+  }
 }

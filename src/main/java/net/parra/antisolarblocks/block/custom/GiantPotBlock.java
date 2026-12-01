@@ -3,10 +3,8 @@ package net.parra.antisolarblocks.block.custom;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.BlockItem;
-import net.minecraft.item.Equipment;
 import net.minecraft.item.ItemStack;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
@@ -22,7 +20,7 @@ import java.util.function.Predicate;
 
 import java.util.Optional;
 
-public class GiantPotBlock extends BlockWithEntity implements Equipment,BlockEntityProvider {
+public class GiantPotBlock extends BlockWithEntity implements BlockEntityProvider {
     public static final MapCodec<GiantPotBlock> CODEC = createCodec(GiantPotBlock::new);
 
     protected static final VoxelShape SHAPE = Block.createCuboidShape(0.0, 0.0, 0.0, 16.0, 16.0, 16.0);
@@ -68,16 +66,16 @@ public class GiantPotBlock extends BlockWithEntity implements Equipment,BlockEnt
         if (!(stack.getItem() instanceof BlockItem blockItem)) {
             return false;
         }
-        return blockItem.getBlock().getDefaultState().isOpaqueFullCube(world, pos);
+        return blockItem.getBlock().getDefaultState().isOpaqueFullCube();
     }
 
     @Override
-    protected ItemActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos,
+    protected ActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos,
                                              PlayerEntity player, Hand hand, BlockHitResult hit) {
         if (world.getBlockEntity(pos) instanceof GiantPotBlockEntity giantPotBlockEntity) {
             if (giantPotBlockEntity.isEmpty() && !stack.isEmpty()) {
                 if (!isFullOpaqueBlock(stack, world, pos)) {
-                    return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION; // reject non-full / transparent blocks
+                    return ActionResult.PASS_TO_DEFAULT_BLOCK_ACTION;
                 }
 
                 giantPotBlockEntity.setStack(0, stack.copyWithCount(1));
@@ -102,7 +100,7 @@ public class GiantPotBlock extends BlockWithEntity implements Equipment,BlockEnt
             }
         }
 
-        return ItemActionResult.SUCCESS;
+        return ActionResult.SUCCESS;
     }
 
     private void notifyPlantAbove(World world, BlockPos pos, BlockState state) {
@@ -117,11 +115,6 @@ public class GiantPotBlock extends BlockWithEntity implements Equipment,BlockEnt
         if (!aboveState.isAir()) {
             world.scheduleBlockTick(above, aboveState.getBlock(), 1);
         }
-    }
-
-    @Override
-    public EquipmentSlot getSlotType() {
-        return EquipmentSlot.HEAD;
     }
 
     public static Optional<BlockState> getSoil(BlockView world, BlockPos potPos) {

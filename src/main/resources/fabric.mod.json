@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
 	"id": "antisolarblocks",
-	"version": "2.0.1",
+	"version": "2.0.5",
 	"name": "Antisolar Blocks",
 	"description": "A mod that adds a bunch of decorative blocks made to work with the Antisolar Mod but also as a standalone",
 	"authors": [
@@ -24,6 +24,9 @@
 		"fabric-datagen": [
 			"net.parra.antisolarblocks.AntisolarBlocksDataGenerator"
 		],
+		"rei_common": [
+			"net.parra.antisolarblocks.compat.AntisolarblocksREICommon"
+		],
 		"rei_client": [
 			"net.parra.antisolarblocks.compat.AntisolarblocksREIClient"
 		]
@@ -32,8 +35,8 @@
 		"antisolarblocks.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.16.9",
-		"minecraft": "~1.21",
+		"fabricloader": ">=0.20.1",
+		"minecraft": "1.21.3",
 		"java": ">=21",
 		"fabric-api": "*"
 	},

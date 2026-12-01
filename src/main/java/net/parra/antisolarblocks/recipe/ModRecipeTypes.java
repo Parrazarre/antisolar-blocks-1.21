@@ -12,10 +12,7 @@ public class ModRecipeTypes {
     public static final RecipeType<PotteryKilnRecipe> POTTERY_KILN =
             Registry.register(
                     Registries.RECIPE_TYPE,
-                    Identifier.of(
-                            AntisolarBlocks.MOD_ID,
-                            "pottery_kiln"
-                    ),
+                    Identifier.of(AntisolarBlocks.MOD_ID, "pottery_kiln"),
                     new RecipeType<PotteryKilnRecipe>() {
                         @Override
                         public String toString() {

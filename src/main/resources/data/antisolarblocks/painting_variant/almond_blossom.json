@@ -1,5 +1,13 @@
 {
   "asset_id": "antisolarblocks:almond_blossom",
   "height": 3,
-  "width": 3
+  "width": 3,
+  "title": {
+    "text": "Almond Blossom",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "Van Gogh",
+    "color": "gray"
+  }
 }

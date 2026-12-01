@@ -1,24 +1,12 @@
 {
   "type": "antisolarblocks:pottery_kiln",
   "ingredients": [
-    {
-      "item": "minecraft:red_tulip"
-    },
-    {
-      "tag": "c:dyes/light_blue"
-    },
-    {
-      "tag": "c:dyes/orange"
-    },
-    {
-      "item": "minecraft:clay_ball"
-    },
-    {
-      "item": "minecraft:clay_ball"
-    },
-    {
-      "item": "minecraft:clay_ball"
-    }
+    "minecraft:red_tulip",
+    "#c:dyes/light_blue",
+    "#c:dyes/orange",
+    "minecraft:clay_ball",
+    "minecraft:clay_ball",
+    "minecraft:clay_ball"
   ],
   "result": {
     "id": "antisolarblocks:fancy_red_tulip_pot",

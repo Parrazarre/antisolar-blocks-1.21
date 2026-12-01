@@ -23,6 +23,7 @@ import net.minecraft.util.math.random.Random;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.*;
+import net.minecraft.world.tick.ScheduledTickView;
 import net.parra.antisolarblocks.block.ModBlocks;
 import net.parra.antisolarblocks.particle.ModParticles;
 import org.jetbrains.annotations.Nullable;
@@ -44,13 +45,12 @@ public class HydrothermalPlumeBlock extends Block implements FluidDrainable {
         this.setDefaultState(this.stateManager.getDefaultState().with(DRAG, Boolean.valueOf(true)));
     }
 
-    @Override
-    protected void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity) {
+
+    protected void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity, ServerWorld serverWorld) {
         BlockState blockState = world.getBlockState(pos.up());
         if (blockState.isAir()) {
             entity.onBubbleColumnSurfaceCollision((Boolean)state.get(DRAG));
             if (!world.isClient) {
-                ServerWorld serverWorld = (ServerWorld)world;
 
                 for (int i = 0; i < 2; i++) {
                     serverWorld.spawnParticles(
@@ -82,8 +82,8 @@ public class HydrothermalPlumeBlock extends Block implements FluidDrainable {
         }
 
         if (!world.isClient && world.getDifficulty() != Difficulty.PEACEFUL) {
-            if (!entity.isInvulnerableTo(world.getDamageSources().hotFloor()) && entity.getType() != EntityType.ITEM) {
-                entity.damage(world.getDamageSources().hotFloor(), 0.8F);
+            if (!entity.isFireImmune() && entity.getType() != EntityType.ITEM) {
+                entity.damage(serverWorld, world.getDamageSources().hotFloor(), 0.8F);
             }
         }
     }
@@ -164,9 +164,9 @@ public class HydrothermalPlumeBlock extends Block implements FluidDrainable {
         }
     }
 
-    @Override
+
     protected BlockState getStateForNeighborUpdate(
-            BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos
+            BlockState state, WorldAccess world, ScheduledTickView tickView, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, Random random
     ) {
         world.scheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
         if (!state.canPlaceAt(world, pos)
@@ -175,7 +175,7 @@ public class HydrothermalPlumeBlock extends Block implements FluidDrainable {
             world.scheduleBlockTick(pos, this, 5);
         }
 
-        return super.getStateForNeighborUpdate(state, direction, neighborState, world, pos, neighborPos);
+        return super.getStateForNeighborUpdate(state, world, tickView, pos, direction, neighborPos, neighborState, random);
     }
 
     @Override

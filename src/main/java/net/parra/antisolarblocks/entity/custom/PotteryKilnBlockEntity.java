@@ -17,11 +17,14 @@ import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
 import net.minecraft.recipe.RecipeEntry;
 import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.minecraft.item.Item;
+import java.util.Map;
 import net.parra.antisolarblocks.AntisolarBlocks;
 import net.parra.antisolarblocks.block.custom.PotteryKilnBlock;
 import net.parra.antisolarblocks.recipe.ModRecipeTypes;
@@ -176,26 +179,16 @@ public class PotteryKilnBlockEntity extends BlockEntity
             return;
         }
 
-        ItemStack fuelStack =
-                items.get(FUEL_SLOT);
+        ItemStack fuelStack = items.get(FUEL_SLOT);
 
         if (!isFuel(fuelStack)) {
             progress = 0;
-
             setLit(false);
-
             markDirty();
             return;
         }
 
-        fuelTimeTotal =
-                AbstractFurnaceBlockEntity
-                        .createFuelTimeMap()
-                        .getOrDefault(
-                                fuelStack.getItem(),
-                                0
-                        );
-
+        fuelTimeTotal = world.getFuelRegistry().getFuelTicks(fuelStack);
         fuelTime = fuelTimeTotal;
 
         fuelStack.decrement(1);
@@ -215,8 +208,9 @@ public class PotteryKilnBlockEntity extends BlockEntity
     }
 
 
+
     private Optional<RecipeEntry<PotteryKilnRecipe>> getCurrentRecipe() {
-        if (world == null) {
+        if (!(world instanceof ServerWorld serverWorld)) {
             return Optional.empty();
         }
 
@@ -228,24 +222,11 @@ public class PotteryKilnBlockEntity extends BlockEntity
 
         PotteryKilnInput input = new PotteryKilnInput(inputStacks);
 
-        int recipeCount = 0;
-
-        for (RecipeEntry<?> entry :
-                world.getRecipeManager().values()) {
-
-            if (entry.value() instanceof PotteryKilnRecipe) {
-                recipeCount++;
-            }
-        }
-
-        Optional<RecipeEntry<PotteryKilnRecipe>> result =
-                world.getRecipeManager().getFirstMatch(
-                        ModRecipeTypes.POTTERY_KILN,
-                        input,
-                        world
-                );
-
-        return result;
+        return serverWorld.getRecipeManager().getFirstMatch(
+                ModRecipeTypes.POTTERY_KILN,
+                input,
+                serverWorld
+        );
     }
 
     private void craftRecipe(
@@ -310,13 +291,10 @@ public class PotteryKilnBlockEntity extends BlockEntity
                 <= output.getMaxCount();
     }
 
-    private boolean isFuel(
-            ItemStack stack
-    ) {
-
+    private boolean isFuel(ItemStack stack) {
         return !stack.isEmpty()
-                && AbstractFurnaceBlockEntity
-                .canUseAsFuel(stack);
+                && world != null
+                && world.getFuelRegistry().getFuelTicks(stack) > 0;
     }
 
     @Override
@@ -435,52 +413,28 @@ public class PotteryKilnBlockEntity extends BlockEntity
         markDirty();
     }
 
+
     @Override
     protected void writeNbt(
             NbtCompound nbt,
             net.minecraft.registry.RegistryWrapper.WrapperLookup registries
     ) {
-
-        super.writeNbt(
-                nbt,
-                registries
-        );
-
+        super.writeNbt(nbt, registries);
 
         for (int i = 0; i < items.size(); i++) {
-
             if (!items.get(i).isEmpty()) {
-
                 nbt.put(
                         "Item" + i,
-                        items.get(i).encode(registries)
+                        items.get(i).toNbt(registries)
                 );
             }
         }
 
-
-        nbt.putInt(
-                "Progress",
-                progress
-        );
-
-        nbt.putInt(
-                "MaxProgress",
-                maxProgress
-        );
-
-
-        nbt.putInt(
-                "FuelTime",
-                fuelTime
-        );
-
-        nbt.putInt(
-                "FuelTimeTotal",
-                fuelTimeTotal
-        );
+        nbt.putInt("Progress", progress);
+        nbt.putInt("MaxProgress", maxProgress);
+        nbt.putInt("FuelTime", fuelTime);
+        nbt.putInt("FuelTimeTotal", fuelTimeTotal);
     }
-
 
     @Override
     protected void readNbt(

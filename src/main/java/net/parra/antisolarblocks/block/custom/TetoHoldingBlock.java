@@ -5,7 +5,6 @@ import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.Equipment;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
@@ -13,7 +12,7 @@ import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.state.StateManager;
-import net.minecraft.state.property.DirectionProperty;
+import net.minecraft.state.property.EnumProperty;
 import net.minecraft.state.property.Properties;
 import net.minecraft.text.Text;
 import net.minecraft.util.*;
@@ -29,8 +28,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class TetoHoldingBlock extends BlockWithEntity implements Equipment,BlockEntityProvider {
-    public static final DirectionProperty FACING;
+public class TetoHoldingBlock extends BlockWithEntity implements BlockEntityProvider {
+    public static final EnumProperty<Direction> FACING = Properties.HORIZONTAL_FACING;
     public static final MapCodec<TetoHoldingBlock> CODEC = createCodec(TetoHoldingBlock::new);
 
     protected static final VoxelShape Z_AXIS_SHAPE = Block.createCuboidShape(4.0, 0.0, 4.0, 12.0, 15.0, 12.0);
@@ -58,10 +57,6 @@ public class TetoHoldingBlock extends BlockWithEntity implements Equipment,Block
         return this.getDefaultState().with(FACING, ctx.getHorizontalPlayerFacing());
     }
 
-    @Override
-    public EquipmentSlot getSlotType() {
-        return EquipmentSlot.HEAD;
-    }
 
     @Override
     public void appendTooltip(ItemStack stack, Item.TooltipContext context, List<Text> tooltip, TooltipType options) {
@@ -87,9 +82,6 @@ public class TetoHoldingBlock extends BlockWithEntity implements Equipment,Block
         return state.rotate(mirror.getRotation((Direction)state.get(FACING)));
     }
 
-    static {
-        FACING = Properties.HORIZONTAL_FACING;
-    }
 
     @Override
     protected BlockRenderType getRenderType(BlockState state) {
@@ -109,7 +101,7 @@ public class TetoHoldingBlock extends BlockWithEntity implements Equipment,Block
     }
 
     @Override
-    protected ItemActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos,
+    protected ActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos,
                                              PlayerEntity player, Hand hand, BlockHitResult hit) {
         if(world.getBlockEntity(pos) instanceof TetoHoldingBlockEntity tetoHoldingBlockEntity) {
             if(tetoHoldingBlockEntity.isEmpty() && !stack.isEmpty()) {
@@ -132,6 +124,6 @@ public class TetoHoldingBlock extends BlockWithEntity implements Equipment,Block
             }
         }
 
-        return ItemActionResult.SUCCESS;
+        return ActionResult.SUCCESS;
     }
 }

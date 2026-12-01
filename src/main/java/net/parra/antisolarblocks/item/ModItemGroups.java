@@ -130,7 +130,7 @@ public class ModItemGroups {
                         entries.add(ModBlocks.LAVENDER_BALL);
                         entries.add(ModBlocks.DOG_ROSE_BUSH);
                         entries.add(ModBlocks.GIANT_PASSIFLORA_INCARNATA);
-                        entries.add(ModBlocks.GIANT_PASSIFLORA_CAERULA);
+                        entries.add(ModBlocks.GIANT_PASSIFLORA_CAERULEA);
 
                         entries.add(ModBlocks.DARK_WILD_GRASS);
                         entries.add(ModBlocks.LIGHT_WILD_GRASS);

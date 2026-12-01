@@ -1474,7 +1474,7 @@ public class AntisolarBlocks implements ModInitializer {
 			));
 			factories.add((entity, random) -> new TradeOffer(
 					new TradedItem(Items.EMERALD,1),
-					new ItemStack(ModBlocks.GIANT_PASSIFLORA_CAERULA, 16), 8, 4, 0.04f
+					new ItemStack(ModBlocks.GIANT_PASSIFLORA_CAERULEA, 16), 8, 4, 0.04f
 			));
 			factories.add((entity, random) -> new TradeOffer(
 					new TradedItem(Items.EMERALD,1),
@@ -1829,7 +1829,7 @@ public class AntisolarBlocks implements ModInitializer {
 			));
 			factories.add((entity, random) -> new TradeOffer(
 					new TradedItem(Items.EMERALD,1),
-					new ItemStack(ModBlocks.GIANT_PASSIFLORA_CAERULA, 16), 8, 4, 0.04f
+					new ItemStack(ModBlocks.GIANT_PASSIFLORA_CAERULEA, 16), 8, 4, 0.04f
 			));
 			factories.add((entity, random) -> new TradeOffer(
 					new TradedItem(Items.EMERALD,1),
@@ -2184,7 +2184,7 @@ public class AntisolarBlocks implements ModInitializer {
 			));
 			factories.add((entity, random) -> new TradeOffer(
 					new TradedItem(Items.EMERALD,1),
-					new ItemStack(ModBlocks.GIANT_PASSIFLORA_CAERULA, 16), 8, 4, 0.04f
+					new ItemStack(ModBlocks.GIANT_PASSIFLORA_CAERULEA, 16), 8, 4, 0.04f
 			));
 			factories.add((entity, random) -> new TradeOffer(
 					new TradedItem(Items.EMERALD,1),
@@ -2539,7 +2539,7 @@ public class AntisolarBlocks implements ModInitializer {
 			));
 			factories.add((entity, random) -> new TradeOffer(
 					new TradedItem(Items.EMERALD,1),
-					new ItemStack(ModBlocks.GIANT_PASSIFLORA_CAERULA, 16), 8, 4, 0.04f
+					new ItemStack(ModBlocks.GIANT_PASSIFLORA_CAERULEA, 16), 8, 4, 0.04f
 			));
 			factories.add((entity, random) -> new TradeOffer(
 					new TradedItem(Items.EMERALD,1),

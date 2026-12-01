@@ -1,5 +1,13 @@
 {
   "asset_id": "antisolarblocks:long_seasons",
   "height": 2,
-  "width": 2
+  "width": 2,
+  "title": {
+    "text": "Long Seasons",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "Ayako Mogi",
+    "color": "gray"
+  }
 }

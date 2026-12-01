@@ -1,5 +1,13 @@
 {
   "asset_id": "antisolarblocks:the_tomb_of_the_wrestlers",
   "height": 3,
-  "width": 4
+  "width": 4,
+  "title": {
+    "text": "The Tomb of the Wrestlers",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "Rene Magritte",
+    "color": "gray"
+  }
 }

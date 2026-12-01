@@ -1,5 +1,13 @@
 {
   "asset_id": "antisolarblocks:sundown_parrot_among_flowers",
   "height": 3,
-  "width": 2
+  "width": 2,
+  "title": {
+    "text": "Sundown Parrot Among Flowers",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "Parrazarre, Sheppy",
+    "color": "gray"
+  }
 }

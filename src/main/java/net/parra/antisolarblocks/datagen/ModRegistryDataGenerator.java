@@ -14,7 +14,7 @@ public class ModRegistryDataGenerator extends FabricDynamicRegistryProvider {
 
     @Override
     protected void configure(RegistryWrapper.WrapperLookup registries, FabricDynamicRegistryProvider.Entries entries) {
-        entries.addAll(registries.getWrapperOrThrow((RegistryKeys.CONFIGURED_FEATURE)));
+        entries.addAll(registries.getOrThrow((RegistryKeys.CONFIGURED_FEATURE)));
     }
 
     @Override

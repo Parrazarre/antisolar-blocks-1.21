@@ -1,5 +1,13 @@
 {
   "asset_id": "antisolarblocks:kasane_teto",
   "height": 1,
-  "width": 1
+  "width": 1,
+  "title": {
+    "text": "Kasane Teto",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "Parrazarre",
+    "color": "gray"
+  }
 }

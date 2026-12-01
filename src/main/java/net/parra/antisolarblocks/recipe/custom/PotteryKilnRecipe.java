@@ -1,21 +1,32 @@
+
 package net.parra.antisolarblocks.recipe.custom;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import net.minecraft.item.ItemStack;
 import net.minecraft.recipe.Ingredient;
+import net.minecraft.recipe.IngredientPlacement;
 import net.minecraft.recipe.Recipe;
 import net.minecraft.recipe.RecipeSerializer;
 import net.minecraft.recipe.RecipeType;
 import net.minecraft.recipe.book.RecipeBookCategory;
+import net.minecraft.recipe.book.RecipeBookCategories;
+import net.minecraft.recipe.display.RecipeDisplay;
+import net.minecraft.recipe.display.ShapelessCraftingRecipeDisplay;
+import net.minecraft.recipe.display.SlotDisplay;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.world.World;
+
+import net.parra.antisolarblocks.AntisolarBlocks;
+import net.parra.antisolarblocks.block.ModBlocks;
 import net.parra.antisolarblocks.entity.custom.PotteryKilnInput;
 import net.parra.antisolarblocks.recipe.ModRecipeSerializers;
 import net.parra.antisolarblocks.recipe.ModRecipeTypes;
 
 import java.util.List;
+import java.util.Optional;
 
 public class PotteryKilnRecipe implements Recipe<PotteryKilnInput> {
 
@@ -34,18 +45,22 @@ public class PotteryKilnRecipe implements Recipe<PotteryKilnInput> {
             );
         }
 
-        this.ingredients = ingredients;
-        this.result = result;
+        this.ingredients = List.copyOf(ingredients);
+        this.result = result.copy();
         this.cookingTime = cookingTime;
     }
 
+    @Override
+    public RecipeBookCategory getRecipeBookCategory() {
+        return RecipeBookCategories.CRAFTING_MISC;
+    }
 
     public List<Ingredient> getIngredientsList() {
         return ingredients;
     }
 
     public ItemStack getResultStack() {
-        return result;
+        return result.copy();
     }
 
     public int getCookingTime() {
@@ -54,6 +69,7 @@ public class PotteryKilnRecipe implements Recipe<PotteryKilnInput> {
 
     @Override
     public boolean matches(PotteryKilnInput input, World world) {
+
         if (input.getSize() != 6) {
             return false;
         }
@@ -98,7 +114,9 @@ public class PotteryKilnRecipe implements Recipe<PotteryKilnInput> {
             int[] mapping
     ) {
         for (int recipeSlot = 0; recipeSlot < 6; recipeSlot++) {
-            ItemStack stack = input.getStackInSlot(mapping[recipeSlot]);
+
+            ItemStack stack =
+                    input.getStackInSlot(mapping[recipeSlot]);
 
             if (!ingredients.get(recipeSlot).test(stack)) {
                 return false;
@@ -116,40 +134,82 @@ public class PotteryKilnRecipe implements Recipe<PotteryKilnInput> {
         return result.copy();
     }
 
-    @Override
     public DefaultedList<Ingredient> getIngredients() {
-        return DefaultedList.copyOf(Ingredient.EMPTY, ingredients.toArray(new Ingredient[0]));
+        DefaultedList<Ingredient> list =
+                DefaultedList.ofSize(6, Ingredient.ofItems());
+
+        for (int i = 0; i < 6; i++) {
+            list.set(i, ingredients.get(i));
+        }
+
+        return list;
     }
 
     @Override
+    public IngredientPlacement getIngredientPlacement() {
+        return IngredientPlacement.forMultipleSlots(
+                ingredients.stream()
+                        .map(Optional::of)
+                        .toList()
+        );
+    }
+
+    @Override
+    public boolean isIgnoredInRecipeBook() {
+        return false;
+    }
+
+    @Override
+    public List<RecipeDisplay> getDisplays() {
+        List<SlotDisplay> displayedIngredients = ingredients.stream()
+                .map(Ingredient::toDisplay)
+                .toList();
+
+        SlotDisplay displayedResult =
+                new SlotDisplay.StackSlotDisplay(result.copy());
+
+        SlotDisplay displayedStation =
+                new SlotDisplay.ItemSlotDisplay(ModBlocks.POTTERY_KILN.asItem());
+
+        RecipeDisplay display = new ShapelessCraftingRecipeDisplay(
+                displayedIngredients,
+                displayedResult,
+                displayedStation
+        );
+
+        AntisolarBlocks.LOGGER.info(
+                "Pottery Kiln REI display class: {}",
+                display.getClass().getName()
+        );
+
+        return List.of(display);
+    }
+
     public boolean fits(int width, int height) {
         return width == 2 && height == 3;
     }
 
-    @Override
-    public ItemStack getResult(RegistryWrapper.WrapperLookup registries) {
+    public ItemStack getResult(
+            RegistryWrapper.WrapperLookup registries
+    ) {
         return result.copy();
     }
 
     @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends Recipe<PotteryKilnInput>> getSerializer() {
         return ModRecipeSerializers.POTTERY_KILN;
     }
 
     @Override
-    public RecipeType<?> getType() {
+    public RecipeType<? extends Recipe<PotteryKilnInput>> getType() {
         return ModRecipeTypes.POTTERY_KILN;
-    }
-
-
-    public RecipeBookCategory getRecipeBookCategory() {
-        return RecipeBookCategory.CRAFTING;
     }
 
     public static final MapCodec<PotteryKilnRecipe> CODEC =
             RecordCodecBuilder.mapCodec(instance ->
                     instance.group(
-                            Ingredient.DISALLOW_EMPTY_CODEC
+
+                            Ingredient.CODEC
                                     .listOf()
                                     .fieldOf("ingredients")
                                     .forGetter(PotteryKilnRecipe::getIngredients),
@@ -164,5 +224,4 @@ public class PotteryKilnRecipe implements Recipe<PotteryKilnInput> {
 
                     ).apply(instance, PotteryKilnRecipe::new)
             );
-
 }

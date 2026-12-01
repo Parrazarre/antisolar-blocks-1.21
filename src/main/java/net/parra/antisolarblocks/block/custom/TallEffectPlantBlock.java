@@ -21,6 +21,7 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.*;
+import net.minecraft.world.tick.ScheduledTickView;
 import org.jetbrains.annotations.Nullable;
 
 public class TallEffectPlantBlock extends PlantBlock implements Fertilizable {
@@ -37,18 +38,18 @@ public class TallEffectPlantBlock extends PlantBlock implements Fertilizable {
         this.setDefaultState(this.stateManager.getDefaultState().with(HALF, DoubleBlockHalf.LOWER));
     }
 
-    @Override
-    protected void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity) {
+
+    protected void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity, ServerWorld serverWorld) {
         if (!world.isClient && world.getDifficulty() != Difficulty.PEACEFUL) {
-            if (entity instanceof LivingEntity livingEntity && !livingEntity.isInvulnerableTo(world.getDamageSources().generic())) {
+            if (entity instanceof LivingEntity livingEntity && !livingEntity.isInvulnerableTo(serverWorld, world.getDamageSources().generic())) {
                 livingEntity.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, 205));
             }
         }
     }
 
-    @Override
+
     protected BlockState getStateForNeighborUpdate(
-            BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos
+            BlockState state, WorldAccess world, ScheduledTickView tickView, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, Random random
     ) {
         DoubleBlockHalf doubleBlockHalf = state.get(HALF);
         if (direction.getAxis() != Direction.Axis.Y
@@ -56,18 +57,17 @@ public class TallEffectPlantBlock extends PlantBlock implements Fertilizable {
                 || neighborState.isOf(this) && neighborState.get(HALF) != doubleBlockHalf) {
             return doubleBlockHalf == DoubleBlockHalf.LOWER && direction == Direction.DOWN && !state.canPlaceAt(world, pos)
                     ? Blocks.AIR.getDefaultState()
-                    : super.getStateForNeighborUpdate(state, direction, neighborState, world, pos, neighborPos);
+                    : super.getStateForNeighborUpdate(state, world, tickView, pos, direction, neighborPos, neighborState, random);
         } else {
             return Blocks.AIR.getDefaultState();
         }
     }
 
     @Nullable
-    @Override
-    public BlockState getPlacementState(ItemPlacementContext ctx) {
+    public BlockState getPlacementState(ItemPlacementContext ctx, Heightmap.Type heightmap) {
         BlockPos blockPos = ctx.getBlockPos();
         World world = ctx.getWorld();
-        return blockPos.getY() < world.getTopY() - 1 && world.getBlockState(blockPos.up()).canReplace(ctx) ? super.getPlacementState(ctx) : null;
+        return blockPos.getY() < world.getTopY(heightmap, blockPos.getX(), blockPos.getZ()) - 1 && world.getBlockState(blockPos.up()).canReplace(ctx) ? super.getPlacementState(ctx) : null;
     }
 
     @Override

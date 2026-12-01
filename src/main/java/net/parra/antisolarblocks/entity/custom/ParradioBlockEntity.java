@@ -40,6 +40,7 @@ import java.util.Optional;
         }
 
         public void onManagerChange() {
+            assert this.world != null;
             this.world.updateNeighborsAlways(this.getPos(), this.getCachedState().getBlock());
             this.markDirty();
         }
@@ -71,6 +72,7 @@ import java.util.Optional;
         }
 
         public int getComparatorOutput() {
+            assert this.world != null;
             return (Integer) JukeboxSong.getSongEntryFromStack(this.world.getRegistryManager(), this.recordStack).map(RegistryEntry::value).map(JukeboxSong::comparatorOutput).orElse(0);
         }
 
@@ -93,7 +95,7 @@ import java.util.Optional;
         protected void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registryLookup) {
             super.writeNbt(nbt, registryLookup);
             if (!this.getStack().isEmpty()) {
-                nbt.put("RecordItem", this.getStack().encode(registryLookup));
+                nbt.put("RecordItem", this.getStack().toNbt(registryLookup));
             }
 
             if (this.manager.getSong() != null) {
@@ -115,6 +117,7 @@ import java.util.Optional;
         public void setStack(ItemStack stack) {
             this.recordStack = stack;
             boolean bl = !this.recordStack.isEmpty();
+            assert this.world != null;
             Optional<RegistryEntry<JukeboxSong>> optional = JukeboxSong.getSongEntryFromStack(this.world.getRegistryManager(), this.recordStack);
             this.onRecordStackChanged(bl);
             if (bl && optional.isPresent()) {

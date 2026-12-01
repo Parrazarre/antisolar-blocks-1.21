@@ -1,9 +1,8 @@
 package net.parra.antisolarblocks.screen.custom;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
-import net.minecraft.client.render.GameRenderer;
+import net.minecraft.client.render.RenderLayer;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
@@ -38,11 +37,8 @@ public class PotteryKilnScreen extends HandledScreen<PotteryKilnScreenHandler> {
             int mouseX,
             int mouseY
     ) {
-        RenderSystem.setShader(GameRenderer::getPositionTexProgram);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        RenderSystem.setShaderTexture(0, GUI_TEXTURE);
-
         context.drawTexture(
+                RenderLayer::getGuiTextured,
                 GUI_TEXTURE,
                 this.x,
                 this.y,
@@ -58,6 +54,7 @@ public class PotteryKilnScreen extends HandledScreen<PotteryKilnScreenHandler> {
 
         if (progressWidth > 0) {
             context.drawTexture(
+                    RenderLayer::getGuiTextured,
                     GUI_TEXTURE,
 
                     // Screen position
@@ -82,13 +79,14 @@ public class PotteryKilnScreen extends HandledScreen<PotteryKilnScreenHandler> {
 
         if (fuelHeight > 0) {
             context.drawTexture(
+                    RenderLayer::getGuiTextured,
                     GUI_TEXTURE,
 
                     // Screen position
                     this.x + 80,
                     this.y + 36 + (14 - fuelHeight),
 
-                    // Texture position — V now shifts too
+                    // Texture position: V shifts too
                     176,
                     14 - fuelHeight,
 

@@ -17,19 +17,21 @@ import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.registry.Registries;
 import net.minecraft.stat.Stats;
 import net.minecraft.state.StateManager;
-import net.minecraft.state.property.DirectionProperty;
+import net.minecraft.state.property.EnumProperty;
 import net.minecraft.state.property.Properties;
 import net.minecraft.text.Text;
 import net.minecraft.util.*;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldAccess;
 import net.minecraft.world.WorldView;
 import net.minecraft.world.event.GameEvent;
+import net.minecraft.world.tick.ScheduledTickView;
 import net.parra.antisolarblocks.block.ModBlocks;
 import org.jetbrains.annotations.Nullable;
 
@@ -37,7 +39,7 @@ import java.util.List;
 import java.util.Map;
 
 public class FancyDirectionalFlowerPotBlock_RBF extends Block {
-    public static final DirectionProperty FACING = Properties.HORIZONTAL_FACING;
+    public static final EnumProperty<Direction> FACING = Properties.HORIZONTAL_FACING;
 
     public static final MapCodec<FancyDirectionalFlowerPotBlock_RBF> CODEC = RecordCodecBuilder.mapCodec(
             instance -> instance.group(Registries.BLOCK.getCodec().fieldOf("fancy_potted_red_blanket_flower").forGetter(block -> block.content), createSettingsCodec())
@@ -65,22 +67,22 @@ public class FancyDirectionalFlowerPotBlock_RBF extends Block {
         return SHAPE;
     }
 
-    protected ItemActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
+    protected ActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
         BlockState blockState = (stack.getItem() instanceof BlockItem blockItem
                 ? (Block)CONTENT_TO_POTTED.getOrDefault(blockItem.getBlock(), Blocks.AIR)
                 : Blocks.AIR)
                 .getDefaultState();
         if (blockState.isAir()) {
-            return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return ActionResult.PASS_TO_DEFAULT_BLOCK_ACTION;
         } else if (!this.isEmpty()) {
-            return ItemActionResult.CONSUME;
+            return ActionResult.CONSUME;
         } else {
             blockState = blockState.with(FACING, state.get(FACING));
             world.setBlockState(pos, blockState, Block.NOTIFY_ALL);
             world.emitGameEvent(player, GameEvent.BLOCK_CHANGE, pos);
             player.incrementStat(Stats.POT_FLOWER);
             stack.decrementUnlessCreative(1, player);
-            return ItemActionResult.success(world.isClient);
+            return ActionResult.SUCCESS;
         }
     }
 
@@ -98,7 +100,7 @@ public class FancyDirectionalFlowerPotBlock_RBF extends Block {
 
             world.setBlockState(pos, emptyPotState, Block.NOTIFY_ALL);
             world.emitGameEvent(player, GameEvent.BLOCK_CHANGE, pos);
-            return ActionResult.success(world.isClient);
+            return ActionResult.SUCCESS;
         }
     }
 
@@ -111,13 +113,13 @@ public class FancyDirectionalFlowerPotBlock_RBF extends Block {
         return this.content == Blocks.AIR;
     }
 
-    @Override
+
     protected BlockState getStateForNeighborUpdate(
-            BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos
+            BlockState state, WorldAccess world, ScheduledTickView tickView, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, Random random
     ) {
         return direction == Direction.DOWN && !state.canPlaceAt(world, pos)
                 ? Blocks.AIR.getDefaultState()
-                : super.getStateForNeighborUpdate(state, direction, neighborState, world, pos, neighborPos);
+                : super.getStateForNeighborUpdate(state, world, tickView, pos, direction, neighborPos, neighborState, random);
     }
 
     public Block getContent() {

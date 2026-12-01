@@ -17,11 +17,10 @@ public class FeatherEmittingItem extends BlockItem {
         super(block, settings);
     }
 
-    @Override
-    public boolean postHit(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        World world = attacker.getWorld();
 
-        target.damage(world.getDamageSources().generic(), -0.5f);
+    public boolean postHit(ItemStack stack, LivingEntity target, LivingEntity attacker, ServerWorld world) {
+
+        target.damage(world, getDamageSource(attacker), -0.5f);
 
         double knockbackStrength = 0.7;
         double dx = target.getX() - attacker.getX();

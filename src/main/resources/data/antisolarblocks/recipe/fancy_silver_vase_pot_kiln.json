@@ -1,24 +1,12 @@
 {
   "type": "antisolarblocks:pottery_kiln",
   "ingredients": [
-    {
-      "item": "antisolarblocks:silver_vase"
-    },
-    {
-      "tag": "c:dyes/gray"
-    },
-    {
-      "tag": "c:dyes/gray"
-    },
-    {
-      "item": "antisolarblocks:kaolinite_clay_chunk"
-    },
-    {
-      "item": "antisolarblocks:kaolinite_clay_chunk"
-    },
-    {
-      "item": "antisolarblocks:kaolinite_clay_chunk"
-    }
+    "antisolarblocks:silver_vase",
+    "#c:dyes/gray",
+    "#c:dyes/gray",
+    "antisolarblocks:kaolinite_clay_chunk",
+    "antisolarblocks:kaolinite_clay_chunk",
+    "antisolarblocks:kaolinite_clay_chunk"
   ],
   "result": {
     "id": "antisolarblocks:fancy_silver_vase_pot",

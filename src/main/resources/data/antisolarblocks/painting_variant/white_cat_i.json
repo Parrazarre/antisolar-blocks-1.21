@@ -1,5 +1,13 @@
 {
   "asset_id": "antisolarblocks:white_cat_i",
   "height": 1,
-  "width": 1
+  "width": 1,
+  "title": {
+    "text": "White Cat I",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "M.C. Escher",
+    "color": "gray"
+  }
 }

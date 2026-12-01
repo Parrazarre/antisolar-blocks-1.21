@@ -1,5 +1,13 @@
 {
   "asset_id": "antisolarblocks:kedy_in_valley",
   "height": 2,
-  "width": 2
+  "width": 2,
+  "title": {
+    "text": "Kedy In Valley",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "Sheppy",
+    "color": "gray"
+  }
 }

@@ -16,8 +16,14 @@ public class ModBlockEntities {
 
 
     public static final BlockEntityType<PotteryKilnBlockEntity> POTTERY_KILN_BE =
-            Registry.register(Registries.BLOCK_ENTITY_TYPE, Identifier.of(AntisolarBlocks.MOD_ID, "pottery_kiln_be"),
-                    BlockEntityType.Builder.create(PotteryKilnBlockEntity::new, ModBlocks.POTTERY_KILN).build(null));
+            Registry.register(
+                    Registries.BLOCK_ENTITY_TYPE,
+                    Identifier.of(AntisolarBlocks.MOD_ID, "pottery_kiln_be"),
+                    FabricBlockEntityTypeBuilder.create(
+                            PotteryKilnBlockEntity::new,
+                            ModBlocks.POTTERY_KILN
+                    ).build()
+            );
 
     public static final BlockEntityType<TetoHoldingBlockEntity> HOLDING_BE = createHoldingBe();
     public static final BlockEntityType<GiantPotBlockEntity> SOIL_BE = createSoilBe();

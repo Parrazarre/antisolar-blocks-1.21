@@ -6,9 +6,9 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.recipe.RecipeEntry;
 import net.minecraft.recipe.RecipeMatcher;
-import net.minecraft.recipe.book.RecipeBookCategory;
-import net.minecraft.screen.AbstractRecipeScreenHandler;
+import net.minecraft.recipe.book.RecipeBookType;
 import net.minecraft.screen.PropertyDelegate;
+import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
 import net.minecraft.util.math.BlockPos;
 import net.parra.antisolarblocks.entity.custom.PotteryKilnBlockEntity;
@@ -16,7 +16,7 @@ import net.parra.antisolarblocks.screen.ModScreenHandlers;
 import net.parra.antisolarblocks.screen.slot.custom.KilnFuelSlot;
 import net.parra.antisolarblocks.screen.slot.custom.KilnOutputSlot;
 
-public class PotteryKilnScreenHandler extends AbstractRecipeScreenHandler {
+public class PotteryKilnScreenHandler extends ScreenHandler {
 
     private final PotteryKilnBlockEntity kiln;
     private final PropertyDelegate propertyDelegate;
@@ -104,52 +104,6 @@ public class PotteryKilnScreenHandler extends AbstractRecipeScreenHandler {
     }
 
     @Override
-    public void populateRecipeFinder(RecipeMatcher finder) {
-    }
-
-    @Override
-    public void clearCraftingSlots() {
-        for (int i = 0; i < 6; i++) {
-            this.getSlot(i).setStackNoCallbacks(ItemStack.EMPTY);
-        }
-    }
-
-    @Override
-    public boolean matches(RecipeEntry recipe) {
-        return false;
-    }
-
-    @Override
-    public int getCraftingResultSlotIndex() {
-        return 7;
-    }
-
-    @Override
-    public int getCraftingWidth() {
-        return 2;
-    }
-
-    @Override
-    public int getCraftingHeight() {
-        return 3;
-    }
-
-    @Override
-    public int getCraftingSlotCount() {
-        return 6;
-    }
-
-    @Override
-    public RecipeBookCategory getCategory() {
-        return RecipeBookCategory.CRAFTING;
-    }
-
-    @Override
-    public boolean canInsertIntoSlot(int index) {
-        return index != 7;
-    }
-
-    @Override
     public ItemStack quickMove(
             PlayerEntity player,
             int slot
@@ -207,8 +161,9 @@ public class PotteryKilnScreenHandler extends AbstractRecipeScreenHandler {
     }
 
     public boolean isFuel(ItemStack stack) {
-        return net.minecraft.block.entity.AbstractFurnaceBlockEntity
-                .canUseAsFuel(stack);
+        return !stack.isEmpty()
+                && kiln.getWorld() != null
+                && kiln.getWorld().getFuelRegistry().isFuel(stack);
     }
 
     public int getCookProgress() {

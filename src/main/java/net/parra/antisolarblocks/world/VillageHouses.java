@@ -21,9 +21,9 @@ public class VillageHouses {
 
     public static void addToPool(MinecraftServer server, Identifier poolId, Identifier houseId,
                                  Identifier processorListId, int weight) {
-        Registry<StructurePool> poolRegistry = server.getRegistryManager().get(RegistryKeys.TEMPLATE_POOL);
+        Registry<StructurePool> poolRegistry = server.getRegistryManager().getOrThrow(RegistryKeys.TEMPLATE_POOL);
         Registry<StructureProcessorList> processorRegistry =
-                server.getRegistryManager().get(RegistryKeys.PROCESSOR_LIST);
+                server.getRegistryManager().getOrThrow(RegistryKeys.PROCESSOR_LIST);
 
         StructurePool pool = poolRegistry.get(poolId);
         if (pool == null) {
@@ -31,7 +31,7 @@ public class VillageHouses {
             return;
         }
 
-        RegistryEntry<StructureProcessorList> processors = processorRegistry.entryOf(
+        RegistryEntry<StructureProcessorList> processors = processorRegistry.getOrThrow(
                 RegistryKey.of(RegistryKeys.PROCESSOR_LIST, processorListId));
 
         SinglePoolElement element = SinglePoolElement

@@ -1,5 +1,13 @@
 {
   "asset_id": "antisolarblocks:kokyuu",
   "height": 2,
-  "width": 2
+  "width": 2,
+  "title": {
+    "text": "Kokyuu",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "Shunji Iwai, Noboru Shinoda",
+    "color": "gray"
+  }
 }

@@ -5,20 +5,21 @@ import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.BlockEntityType;
-import net.minecraft.block.entity.JukeboxBlockEntity;
 import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.JukeboxPlayableComponent;
 import net.minecraft.component.type.NbtComponent;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.stat.Stats;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
-import net.minecraft.state.property.DirectionProperty;
+import net.minecraft.state.property.EnumProperty;
 import net.minecraft.state.property.Properties;
 import net.minecraft.state.property.Property;
+import net.minecraft.text.Text;
 import net.minecraft.util.*;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
@@ -32,8 +33,10 @@ import net.parra.antisolarblocks.entity.ModBlockEntities;
 import net.parra.antisolarblocks.entity.custom.ParradioBlockEntity;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+
 public class ParradioBlock extends BlockWithEntity {
-    public static final DirectionProperty FACING = Properties.HORIZONTAL_FACING;
+    public static final EnumProperty<Direction> FACING = Properties.HORIZONTAL_FACING;
     public static final MapCodec<ParradioBlock> CODEC = createCodec(ParradioBlock::new);
     public static final BooleanProperty HAS_RECORD;
 
@@ -61,7 +64,7 @@ public class ParradioBlock extends BlockWithEntity {
             if (var7 instanceof ParradioBlockEntity) {
                 ParradioBlockEntity parradioBlockEntity = (ParradioBlockEntity)var7;
                 parradioBlockEntity.dropRecord();
-                return ActionResult.success(world.isClient);
+                return ActionResult.SUCCESS;
             }
         }
 
@@ -69,14 +72,14 @@ public class ParradioBlock extends BlockWithEntity {
     }
 
     @Override
-    protected ItemActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos,
+    protected ActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos,
                                              PlayerEntity player, Hand hand, BlockHitResult hit) {
         if (state.get(HAS_RECORD)) {
-            return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return ActionResult.PASS_TO_DEFAULT_BLOCK_ACTION;
         }
 
         if (!stack.contains(DataComponentTypes.JUKEBOX_PLAYABLE)) {
-            return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return ActionResult.PASS_TO_DEFAULT_BLOCK_ACTION;
         }
 
         if (!world.isClient) {
@@ -90,7 +93,7 @@ public class ParradioBlock extends BlockWithEntity {
             player.incrementStat(Stats.PLAY_RECORD);
         }
 
-        return ItemActionResult.success(world.isClient);
+        return ActionResult.SUCCESS;
     }
 
     protected void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean moved) {
@@ -180,5 +183,10 @@ public class ParradioBlock extends BlockWithEntity {
         return state.rotate(mirror.getRotation(state.get(FACING)));
     }
 
+    @Override
+    public void appendTooltip(ItemStack stack, Item.TooltipContext context, List<Text> tooltip, TooltipType options) {
+        tooltip.add(Text.translatable("tooltip.antisolarblocks.wearable.head"));
+        super.appendTooltip(stack, context, tooltip, options);
+    }
 
 }

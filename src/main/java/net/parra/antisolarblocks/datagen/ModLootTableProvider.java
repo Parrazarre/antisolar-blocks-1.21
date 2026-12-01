@@ -3,13 +3,11 @@ package net.parra.antisolarblocks.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.minecraft.block.Block;
-import net.minecraft.block.Blocks;
 import net.minecraft.block.CarrotsBlock;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.Enchantments;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemConvertible;
-import net.minecraft.item.Items;
 import net.minecraft.loot.LootPool;
 import net.minecraft.loot.LootTable;
 import net.minecraft.loot.condition.BlockStatePropertyLootCondition;
@@ -44,7 +42,8 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         addDrop(ModBlocks.LARGE_BUSH);
         addCamouflagedPottedPlantDrops(ModBlocks.CAMOUFLAGED_POTTED_LARGE_BUSH);
         addDrop(ModBlocks.LARGE_DRY_BUSH);
-        addDrop(ModBlocks.TALL_WHITE_PAMPAS_GRASS);
+        addDrop(ModBlocks.TALL_WHITE_PAMPAS_GRASS, dropsWithShears(ModBlocks.WHITE_PAMPAS_GRASS));
+        addDrop(ModBlocks.TALL_WHITE_PAMPAS_GRASS, dropsWithSilkTouch(ModBlocks.WHITE_PAMPAS_GRASS));
         addDrop(ModBlocks.WHITE_PAMPAS_GRASS);
         addDrop(ModBlocks.WEAVERS_BROOM);
         addDrop(ModBlocks.DARK_WILD_GRASS);
@@ -54,7 +53,7 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         addPottedPlantDrops(ModBlocks.POTTED_LIGHT_WILD_GRASS);
         addCamouflagedPottedPlantDrops(ModBlocks.CAMOUFLAGED_POTTED_LIGHT_WILD_GRASS);
 
-        RegistryWrapper.Impl<Enchantment> impl = this.registryLookup.getWrapperOrThrow(RegistryKeys.ENCHANTMENT);
+        RegistryWrapper.Impl<Enchantment> impl = this.registries.getOrThrow(RegistryKeys.ENCHANTMENT);
         LootCondition.Builder builder3 = BlockStatePropertyLootCondition.builder(ModBlocks.LEEK).properties(StatePredicate.Builder.create().exactMatch(CarrotsBlock.AGE, 7));
         this.addDrop(ModBlocks.LEEK, this.applyExplosionDecay(ModBlocks.LEEK, LootTable.builder().pool(LootPool.builder().with(ItemEntry.builder(ModItems.LEEK))).pool(LootPool.builder().conditionally(builder3).with(ItemEntry.builder(ModItems.LEEK).apply(ApplyBonusLootFunction.binomialWithBonusCount(impl.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3))))));
 
@@ -863,7 +862,7 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         addDrop(ModBlocks.POLISHED_TRACHYANDESITE_SLAB, slabDrops(ModBlocks.POLISHED_TRACHYANDESITE_SLAB));
 
         addDrop(ModBlocks.GIANT_PASSIFLORA_INCARNATA);
-        addDrop(ModBlocks.GIANT_PASSIFLORA_CAERULA);
+        addDrop(ModBlocks.GIANT_PASSIFLORA_CAERULEA);
 
         addDrop(ModBlocks.WHITE_LOTUS_FLOWER);
         addDrop(ModBlocks.PINK_LOTUS_FLOWER);
@@ -1442,7 +1441,7 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
 
 
     public LootTable.Builder multipleOreDrops(Block drop, Item item, float minDrops, float maxDrops) {
-        RegistryWrapper.Impl<Enchantment> impl = this.registryLookup.getWrapperOrThrow(RegistryKeys.ENCHANTMENT);
+        RegistryWrapper.Impl<Enchantment> impl = this.registries.getOrThrow(RegistryKeys.ENCHANTMENT);
         return this.dropsWithSilkTouch(drop, this.applyExplosionDecay(drop, ((LeafEntry.Builder<?>)
                 ItemEntry.builder(item).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(minDrops, maxDrops))))
                 .apply(ApplyBonusLootFunction.oreDrops(impl.getOrThrow(Enchantments.FORTUNE)))));
@@ -1920,7 +1919,7 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
             LootCondition.Builder age7Condition
     ) {
         RegistryWrapper.Impl<Enchantment> impl =
-                this.registryLookup.getWrapperOrThrow(RegistryKeys.ENCHANTMENT);
+                this.registries.getOrThrow(RegistryKeys.ENCHANTMENT);
 
         // Random radish: RED, BLACK, or WHITE
         LootPoolEntry.Builder<?> radishDrop =

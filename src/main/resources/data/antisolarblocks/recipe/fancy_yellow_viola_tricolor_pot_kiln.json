@@ -1,24 +1,12 @@
 {
   "type": "antisolarblocks:pottery_kiln",
   "ingredients": [
-    {
-      "item": "antisolarblocks:yellow_viola_tricolor"
-    },
-    {
-      "item": "minecraft:air"
-    },
-    {
-      "item": "minecraft:air"
-    },
-    {
-      "item": "minecraft:clay_ball"
-    },
-    {
-      "item": "minecraft:clay_ball"
-    },
-    {
-      "item": "minecraft:clay_ball"
-    }
+    "antisolarblocks:yellow_viola_tricolor",
+    "#c:dyes/orange",
+    "#c:dyes/orange",
+    "minecraft:clay_ball",
+    "minecraft:clay_ball",
+    "minecraft:clay_ball"
   ],
   "result": {
     "id": "antisolarblocks:fancy_yellow_viola_tricolor_pot",
