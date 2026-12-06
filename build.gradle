@@ -10,6 +10,21 @@ base {
 	archivesName = project.archives_base_name
 }
 
+sourceSets {
+	main {
+		resources {
+			srcDirs = [
+					'src/main/resources',
+					'src/main/generated'
+			]
+		}
+	}
+}
+
+tasks.named('processResources') {
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
 repositories {
 	maven {
 		url = "https://maven.shedaniel.me/"

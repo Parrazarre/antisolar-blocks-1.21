@@ -1,19 +1,21 @@
 package net.parra.antisolarblocks.datagen;
 
-import com.google.gson.JsonElement;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
-import net.minecraft.block.Block;
-import net.minecraft.data.client.*;
-import net.minecraft.data.family.BlockFamily;
+import net.minecraft.data.client.BlockStateModelGenerator;
+import net.minecraft.data.client.ItemModelGenerator;
+import net.minecraft.data.client.Model;
+import net.minecraft.data.client.Models;
+import net.minecraft.data.client.TextureKey;
+import net.minecraft.data.client.TextureMap;
+import net.minecraft.data.client.TexturedModel;
 import net.minecraft.util.Identifier;
+import net.parra.antisolarblocks.AntisolarBlocks;
 import net.parra.antisolarblocks.block.ModBlocks;
-import net.parra.antisolarblocks.block.custom.RadishCropBlock;
+import net.minecraft.block.Block;
 import net.parra.antisolarblocks.item.ModItems;
 
 import java.util.Optional;
-import java.util.function.BiConsumer;
-import java.util.function.Supplier;
 
 public class ModModelProvider extends FabricModelProvider {
     public ModModelProvider(FabricDataOutput output) {
@@ -28,6 +30,7 @@ public class ModModelProvider extends FabricModelProvider {
         BlockStateModelGenerator.BlockTexturePool
                 polishedChertPool = blockStateModelGenerator
                 .registerCubeAllModelTexturePool(ModBlocks.POLISHED_CHERT);
+
 
         BlockStateModelGenerator.BlockTexturePool
                 peridotiteBricksPool = blockStateModelGenerator
@@ -816,7 +819,7 @@ public class ModModelProvider extends FabricModelProvider {
         blockStateModelGenerator.registerLog(ModBlocks.STRIPPED_WHITE_PINE_LOG)
                 .log(ModBlocks.STRIPPED_WHITE_PINE_LOG)
                 .wood(ModBlocks.STRIPPED_WHITE_PINE_WOOD);
-        blockStateModelGenerator.registerSingleton(ModBlocks.WHITE_PINE_LEAVES, TexturedModel.LEAVES);
+
 
         blockStateModelGenerator.registerSingleton(ModBlocks.FORSYTHIA_FLOWERS, TexturedModel.LEAVES);
         blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.FORSYTHIA_SAPLING, ModBlocks.POTTED_FORSYTHIA_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
@@ -852,8 +855,6 @@ public class ModModelProvider extends FabricModelProvider {
         blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.LIGHT_BLUE_VIOLA_TRICOLOR, ModBlocks.POTTED_LIGHT_BLUE_VIOLA_TRICOLOR, BlockStateModelGenerator.TintType.NOT_TINTED);
         blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.BLUE_VIOLA_TRICOLOR, ModBlocks.POTTED_BLUE_VIOLA_TRICOLOR, BlockStateModelGenerator.TintType.NOT_TINTED);
         blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.COBALT_VIOLA_TRICOLOR, ModBlocks.POTTED_COBALT_VIOLA_TRICOLOR, BlockStateModelGenerator.TintType.NOT_TINTED);
-
-        blockStateModelGenerator.registerTintableCross(ModBlocks.SHORT_STINGING_NETTLE, BlockStateModelGenerator.TintType.TINTED);
 
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.FEATHER_BLOCK);
 
@@ -1116,7 +1117,7 @@ public class ModModelProvider extends FabricModelProvider {
         pearPlanksPool.fenceGate(ModBlocks.PEAR_FENCE_GATE);
         pearPlanksPool.pressurePlate(ModBlocks.PEAR_PRESSURE_PLATE);
         pearPlanksPool.button(ModBlocks.PEAR_BUTTON);
-        blockStateModelGenerator.registerSingleton(ModBlocks.PEAR_LEAVES, TexturedModel.LEAVES);
+
 
         musaPlanksPool.stairs(ModBlocks.MUSA_STAIRS);
         musaPlanksPool.slab(ModBlocks.MUSA_SLAB);
@@ -1131,7 +1132,7 @@ public class ModModelProvider extends FabricModelProvider {
         orangePlanksPool.fenceGate(ModBlocks.ORANGE_FENCE_GATE);
         orangePlanksPool.pressurePlate(ModBlocks.ORANGE_PRESSURE_PLATE);
         orangePlanksPool.button(ModBlocks.ORANGE_BUTTON);
-        blockStateModelGenerator.registerSingleton(ModBlocks.ORANGE_LEAVES, TexturedModel.LEAVES);
+
 
         rowanPlanksPool.stairs(ModBlocks.ROWAN_STAIRS);
         rowanPlanksPool.slab(ModBlocks.ROWAN_SLAB);
@@ -1139,23 +1140,23 @@ public class ModModelProvider extends FabricModelProvider {
         rowanPlanksPool.fenceGate(ModBlocks.ROWAN_FENCE_GATE);
         rowanPlanksPool.pressurePlate(ModBlocks.ROWAN_PRESSURE_PLATE);
         rowanPlanksPool.button(ModBlocks.ROWAN_BUTTON);
-        
+
         blueMahoePlanksPool.stairs(ModBlocks.BLUE_MAHOE_STAIRS);
         blueMahoePlanksPool.slab(ModBlocks.BLUE_MAHOE_SLAB);
         blueMahoePlanksPool.fence(ModBlocks.BLUE_MAHOE_FENCE);
         blueMahoePlanksPool.fenceGate(ModBlocks.BLUE_MAHOE_FENCE_GATE);
         blueMahoePlanksPool.pressurePlate(ModBlocks.BLUE_MAHOE_PRESSURE_PLATE);
         blueMahoePlanksPool.button(ModBlocks.BLUE_MAHOE_BUTTON);
-        blockStateModelGenerator.registerSingleton(ModBlocks.BLUE_MAHOE_LEAVES, TexturedModel.LEAVES);
-        
+
+
         mangoPlanksPool.stairs(ModBlocks.MANGO_STAIRS);
         mangoPlanksPool.slab(ModBlocks.MANGO_SLAB);
         mangoPlanksPool.fence(ModBlocks.MANGO_FENCE);
         mangoPlanksPool.fenceGate(ModBlocks.MANGO_FENCE_GATE);
         mangoPlanksPool.pressurePlate(ModBlocks.MANGO_PRESSURE_PLATE);
         mangoPlanksPool.button(ModBlocks.MANGO_BUTTON);
-        blockStateModelGenerator.registerSingleton(ModBlocks.MANGO_LEAVES, TexturedModel.LEAVES);
-        
+
+
         charoiteBlockPool.stairs(ModBlocks.CHAROITE_STAIRS);
         charoiteBlockPool.slab(ModBlocks.CHAROITE_SLAB);
         charoiteBlockPool.wall(ModBlocks.CHAROITE_WALL);
@@ -1269,13 +1270,13 @@ public class ModModelProvider extends FabricModelProvider {
         polishedBurgundySiltstonePool.stairs(ModBlocks.POLISHED_BURGUNDY_SILTSTONE_STAIRS);
         polishedBurgundySiltstonePool.slab(ModBlocks.POLISHED_BURGUNDY_SILTSTONE_SLAB);
         polishedBurgundySiltstonePool.wall(ModBlocks.POLISHED_BURGUNDY_SILTSTONE_WALL);
-        
+
         polishedKimberlitePool.stairs(ModBlocks.POLISHED_KIMBERLITE_STAIRS);
         polishedKimberlitePool.slab(ModBlocks.POLISHED_KIMBERLITE_SLAB);
         polishedKimberlitePool.wall(ModBlocks.POLISHED_KIMBERLITE_WALL);
         kimberlitePool.stairs(ModBlocks.KIMBERLITE_STAIRS);
         kimberlitePool.slab(ModBlocks.KIMBERLITE_SLAB);
-        
+
         travertinePool.stairs(ModBlocks.TRAVERTINE_STAIRS);
         travertinePool.slab(ModBlocks.TRAVERTINE_SLAB);
         travertinePool.wall(ModBlocks.TRAVERTINE_WALL);
@@ -1546,16 +1547,16 @@ public class ModModelProvider extends FabricModelProvider {
         pinkAncientBricksPool.slab(ModBlocks.PINK_ANCIENT_BRICK_SLAB);
 
         //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_HOT_PINK_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_CORAL_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_YELLOW_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_BLUE_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_PURPLE_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_INDIGO_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_PINK_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_LIGHT_PINK_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_WHITE_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.CORAL_HYACINTH, ModBlocks.POTTED_CORAL_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.YELLOW_HYACINTH, ModBlocks.POTTED_YELLOW_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.BLUE_HYACINTH, ModBlocks.POTTED_BLUE_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.PURPLE_HYACINTH, ModBlocks.POTTED_PURPLE_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.INDIGO_HYACINTH, ModBlocks.POTTED_INDIGO_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.PINK_HYACINTH, ModBlocks.POTTED_PINK_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.LIGHT_PINK_HYACINTH, ModBlocks.POTTED_LIGHT_PINK_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.WHITE_HYACINTH, ModBlocks.POTTED_WHITE_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
 
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_RED_NEMESIA, BlockStateModelGenerator.TintType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.RED_NEMESIA, ModBlocks.POTTED_RED_NEMESIA, BlockStateModelGenerator.TintType.NOT_TINTED);
     }
 
 
@@ -1567,24 +1568,25 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerator.register(ModItems.ANCIENT_BRICK, Models.GENERATED);
         itemModelGenerator.register(ModItems.ROSE_QUARTZ, Models.GENERATED);
         itemModelGenerator.register(ModItems.CHAROITE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.TWIG, Models.GENERATED);
 
     }
 
-    public final void registerTripleFlowerPotPlant(BlockStateModelGenerator blockStateModelGenerator, Block plantBlock, Block tripleFlowerPotBlock, BlockStateModelGenerator.TintType tintType) {
-        blockStateModelGenerator.registerTintableCross(plantBlock, tintType);
+    public final void registerTripleFlowerPotPlant(BlockStateModelGenerator blockStateModelGenerator, Block plantBlock, Block tripleFlowerPotBlock, BlockStateModelGenerator.TintType TintType) {
+        blockStateModelGenerator.registerTintableCross(plantBlock, TintType);
         TextureMap textureMap = TextureMap.plant(plantBlock);
-        Identifier identifier = tintType.getFlowerPotCrossModel().upload(tripleFlowerPotBlock, textureMap, blockStateModelGenerator.modelCollector);
+        Identifier identifier = TintType.getFlowerPotCrossModel().upload(tripleFlowerPotBlock, textureMap, blockStateModelGenerator.modelCollector);
         blockStateModelGenerator.blockStateCollector.accept(BlockStateModelGenerator.createSingletonBlockState(tripleFlowerPotBlock, identifier));
     }
 
 
     public Model getTripleFlowerPotCrossModel() {
-            return Models.FLOWER_POT_CROSS;
-        }
+        return Models.FLOWER_POT_CROSS;
+    }
 
     public static final Model TRIPLE_FLOWER_POT_CROSS = modblockmodel("triple_flower_pot_cross", TextureKey.PLANT);
 
     private static Model modblockmodel(String parent, TextureKey... requiredTextureKeys) {
-        return new Model(Optional.of(Identifier.of("antisolarblocks/models/block/" + parent)), Optional.empty(), requiredTextureKeys);
+        return new Model(Optional.of(Identifier.of(AntisolarBlocks.MOD_ID, "block/" + parent)), Optional.empty(), requiredTextureKeys);
     }
 }
