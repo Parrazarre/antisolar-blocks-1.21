@@ -12,13 +12,16 @@ import java.util.List;
 
 @Mixin(StructurePool.class)
 public interface StructurePoolAccessor {
-    @Accessor("elements")
-    ObjectArrayList<StructurePoolElement> antisolar$getElements();
 
-    @Accessor("elementCounts")
+    @Accessor("elementWeights")
     List<Pair<StructurePoolElement, Integer>> antisolar$getElementCounts();
 
     @Mutable
-    @Accessor("elementCounts")
-    void antisolar$setElementCounts(List<Pair<StructurePoolElement, Integer>> elementCounts);
+    @Accessor("elementWeights")
+    void antisolar$setElementCounts(
+            List<Pair<StructurePoolElement, Integer>> counts
+    );
+
+    @Accessor("elements")
+    ObjectArrayList<StructurePoolElement> antisolar$getElements();
 }

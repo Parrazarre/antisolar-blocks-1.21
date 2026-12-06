@@ -1,0 +1,20 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "minecraft:item/generated",
+    "textures": {
+      "layer0": "antisolarblocks:item/weavers_broom",
+      "layer1": "antisolarblocks:item/weavers_broom_overlay"
+    },
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 9286496
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      }
+    ]
+  }
+}

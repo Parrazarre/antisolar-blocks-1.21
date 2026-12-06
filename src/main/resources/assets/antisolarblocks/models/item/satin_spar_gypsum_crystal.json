@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "antisolarblocks:block/satin_spar_gypsum_crystal"
-  }
-}

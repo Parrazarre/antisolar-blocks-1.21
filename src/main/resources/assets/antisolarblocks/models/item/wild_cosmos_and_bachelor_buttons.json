@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "antisolarblocks:item/wild_cosmos_and_bachelor_buttons"
-  }
-}

@@ -25,12 +25,13 @@ public class ShortEffectPlantBlock extends PlantBlock implements Fertilizable {
         return CODEC;
     }
 
-    public ShortEffectPlantBlock(AbstractBlock.Settings settings) {
+    public ShortEffectPlantBlock(Settings settings) {
         super(settings);
     }
 
 
-    protected void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity, ServerWorld serverWorld) {
+    protected void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity) {
+        ServerWorld serverWorld = (ServerWorld) world;
         if (!world.isClient && world.getDifficulty() != Difficulty.PEACEFUL) {
             if (entity instanceof LivingEntity livingEntity && !livingEntity.isInvulnerableTo(serverWorld, world.getDamageSources().generic())) {
                 livingEntity.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, 205));

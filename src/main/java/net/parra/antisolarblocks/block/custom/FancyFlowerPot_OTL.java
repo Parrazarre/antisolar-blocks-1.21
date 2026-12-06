@@ -99,8 +99,8 @@ public class FancyFlowerPot_OTL extends Block {
     }
 
     @Override
-    public ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state) {
-        return this.isEmpty() ? super.getPickStack(world, pos, state) : new ItemStack(this.content);
+    public ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state, boolean b) {
+        return this.isEmpty() ? super.getPickStack(world, pos, state, b) : new ItemStack(this.content);
     }
 
     private boolean isEmpty() {

@@ -1,19 +1,15 @@
 package net.parra.antisolarblocks.datagen;
 
-import com.google.gson.JsonElement;
+
+import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.block.Block;
-import net.minecraft.data.client.*;
-import net.minecraft.data.family.BlockFamily;
+import net.minecraft.client.data.*;
 import net.minecraft.util.Identifier;
 import net.parra.antisolarblocks.block.ModBlocks;
-import net.parra.antisolarblocks.block.custom.RadishCropBlock;
 import net.parra.antisolarblocks.item.ModItems;
 
 import java.util.Optional;
-import java.util.function.BiConsumer;
-import java.util.function.Supplier;
 
 public class ModModelProvider extends FabricModelProvider {
     public ModModelProvider(FabricDataOutput output) {
@@ -29,6 +25,9 @@ public class ModModelProvider extends FabricModelProvider {
                 polishedChertPool = blockStateModelGenerator
                 .registerCubeAllModelTexturePool(ModBlocks.POLISHED_CHERT);
 
+        BlockStateModelGenerator.BlockTexturePool
+                peridotitePool = blockStateModelGenerator
+                .registerCubeAllModelTexturePool(ModBlocks.PERIDOTITE);
         BlockStateModelGenerator.BlockTexturePool
                 peridotiteBricksPool = blockStateModelGenerator
                 .registerCubeAllModelTexturePool(ModBlocks.PERIDOTITE_BRICKS);
@@ -712,6 +711,7 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.POTASSIUM_FELDSPAR);
 
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.MIXED_SHALE);
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.LIGHT_SHALE);
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.DARK_SHALE);
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.OIL_SHALE);
@@ -734,15 +734,15 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockStateModelGenerator.registerDoor(ModBlocks.SUGAR_MAPLE_DOOR);
         blockStateModelGenerator.registerOrientableTrapdoor(ModBlocks.SUGAR_MAPLE_TRAPDOOR);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.SUGAR_MAPLE_SAPLING, ModBlocks.POTTED_SUGAR_MAPLE_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.SUGAR_MAPLE_SAPLING, ModBlocks.POTTED_SUGAR_MAPLE_SAPLING, BlockStateModelGenerator.CrossType.NOT_TINTED);
 
         blockStateModelGenerator.registerOrientableTrapdoor(ModBlocks.YEW_TRAPDOOR);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.YEW_SAPLING, ModBlocks.POTTED_YEW_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.YEW_SAPLING, ModBlocks.POTTED_YEW_SAPLING, BlockStateModelGenerator.CrossType.NOT_TINTED);
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.YEW_LEAVES);
 
         blockStateModelGenerator.registerDoor(ModBlocks.PEAR_DOOR);
         blockStateModelGenerator.registerOrientableTrapdoor(ModBlocks.PEAR_TRAPDOOR);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.PEAR_SAPLING, ModBlocks.POTTED_PEAR_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.PEAR_SAPLING, ModBlocks.POTTED_PEAR_SAPLING, BlockStateModelGenerator.CrossType.NOT_TINTED);
         blockStateModelGenerator.registerLog(ModBlocks.PEAR_LOG)
                 .log(ModBlocks.PEAR_LOG)
                 .wood(ModBlocks.PEAR_WOOD);
@@ -752,7 +752,7 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockStateModelGenerator.registerDoor(ModBlocks.MUSA_DOOR);
         blockStateModelGenerator.registerOrientableTrapdoor(ModBlocks.MUSA_TRAPDOOR);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.MUSA_SAPLING, ModBlocks.POTTED_MUSA_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.MUSA_SAPLING, ModBlocks.POTTED_MUSA_SAPLING, BlockStateModelGenerator.CrossType.NOT_TINTED);
         blockStateModelGenerator.registerLog(ModBlocks.MUSA_LOG)
                 .log(ModBlocks.MUSA_LOG)
                 .wood(ModBlocks.MUSA_WOOD);
@@ -762,7 +762,7 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockStateModelGenerator.registerDoor(ModBlocks.ORANGE_DOOR);
         blockStateModelGenerator.registerOrientableTrapdoor(ModBlocks.ORANGE_TRAPDOOR);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.ORANGE_SAPLING, ModBlocks.POTTED_ORANGE_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.ORANGE_SAPLING, ModBlocks.POTTED_ORANGE_SAPLING, BlockStateModelGenerator.CrossType.NOT_TINTED);
         blockStateModelGenerator.registerLog(ModBlocks.ORANGE_LOG)
                 .log(ModBlocks.ORANGE_LOG)
                 .wood(ModBlocks.ORANGE_WOOD);
@@ -772,8 +772,8 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockStateModelGenerator.registerDoor(ModBlocks.ROWAN_DOOR);
         blockStateModelGenerator.registerOrientableTrapdoor(ModBlocks.ROWAN_TRAPDOOR);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.RED_ROWAN_SAPLING, ModBlocks.POTTED_RED_ROWAN_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.YELLOW_ROWAN_SAPLING, ModBlocks.POTTED_YELLOW_ROWAN_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.RED_ROWAN_SAPLING, ModBlocks.POTTED_RED_ROWAN_SAPLING, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.YELLOW_ROWAN_SAPLING, ModBlocks.POTTED_YELLOW_ROWAN_SAPLING, BlockStateModelGenerator.CrossType.NOT_TINTED);
         blockStateModelGenerator.registerLog(ModBlocks.ROWAN_LOG)
                 .log(ModBlocks.ROWAN_LOG)
                 .wood(ModBlocks.ROWAN_WOOD);
@@ -787,7 +787,7 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockStateModelGenerator.registerDoor(ModBlocks.BLUE_MAHOE_DOOR);
         blockStateModelGenerator.registerOrientableTrapdoor(ModBlocks.BLUE_MAHOE_TRAPDOOR);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.BLUE_MAHOE_SAPLING, ModBlocks.POTTED_BLUE_MAHOE_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.BLUE_MAHOE_SAPLING, ModBlocks.POTTED_BLUE_MAHOE_SAPLING, BlockStateModelGenerator.CrossType.NOT_TINTED);
         blockStateModelGenerator.registerLog(ModBlocks.BLUE_MAHOE_LOG)
                 .log(ModBlocks.BLUE_MAHOE_LOG)
                 .wood(ModBlocks.BLUE_MAHOE_WOOD);
@@ -797,7 +797,7 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockStateModelGenerator.registerDoor(ModBlocks.MANGO_DOOR);
         blockStateModelGenerator.registerOrientableTrapdoor(ModBlocks.MANGO_TRAPDOOR);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.MANGO_SAPLING, ModBlocks.POTTED_MANGO_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.MANGO_SAPLING, ModBlocks.POTTED_MANGO_SAPLING, BlockStateModelGenerator.CrossType.NOT_TINTED);
         blockStateModelGenerator.registerLog(ModBlocks.MANGO_LOG)
                 .log(ModBlocks.MANGO_LOG)
                 .wood(ModBlocks.MANGO_WOOD);
@@ -809,20 +809,20 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockStateModelGenerator.registerDoor(ModBlocks.WHITE_PINE_DOOR);
         blockStateModelGenerator.registerTrapdoor(ModBlocks.WHITE_PINE_TRAPDOOR);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.WHITE_PINE_SAPLING, ModBlocks.POTTED_WHITE_PINE_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.WHITE_PINE_SAPLING, ModBlocks.POTTED_WHITE_PINE_SAPLING, BlockStateModelGenerator.CrossType.NOT_TINTED);
         blockStateModelGenerator.registerLog(ModBlocks.WHITE_PINE_LOG)
                 .log(ModBlocks.WHITE_PINE_LOG)
                 .wood(ModBlocks.WHITE_PINE_WOOD);
         blockStateModelGenerator.registerLog(ModBlocks.STRIPPED_WHITE_PINE_LOG)
                 .log(ModBlocks.STRIPPED_WHITE_PINE_LOG)
                 .wood(ModBlocks.STRIPPED_WHITE_PINE_WOOD);
-        blockStateModelGenerator.registerSingleton(ModBlocks.WHITE_PINE_LEAVES, TexturedModel.LEAVES);
+
 
         blockStateModelGenerator.registerSingleton(ModBlocks.FORSYTHIA_FLOWERS, TexturedModel.LEAVES);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.FORSYTHIA_SAPLING, ModBlocks.POTTED_FORSYTHIA_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.FORSYTHIA_SAPLING, ModBlocks.POTTED_FORSYTHIA_SAPLING, BlockStateModelGenerator.CrossType.NOT_TINTED);
 
         blockStateModelGenerator.registerSingleton(ModBlocks.JAPANESE_MAPLE_LEAVES, TexturedModel.LEAVES);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.JAPANESE_MAPLE_SAPLING, ModBlocks.POTTED_JAPANESE_MAPLE_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.JAPANESE_MAPLE_SAPLING, ModBlocks.POTTED_JAPANESE_MAPLE_SAPLING, BlockStateModelGenerator.CrossType.NOT_TINTED);
 
 
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.SIMPLE_PICTURE_WINDOW);
@@ -830,34 +830,32 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.GLACIAL_TILL);
 
-        blockStateModelGenerator.registerTintableCross(ModBlocks.LUMINESCENT_BRIAR, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerTintableCross(ModBlocks.LUMINESCENT_BRIAR, BlockStateModelGenerator.CrossType.NOT_TINTED);
 
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.TUFFACIOUS_CLAY);
 
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.BLANKET_FLOWER, ModBlocks.POTTED_BLANKET_FLOWER, BlockStateModelGenerator.TintType.NOT_TINTED);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.RED_BLANKET_FLOWER, ModBlocks.POTTED_RED_BLANKET_FLOWER, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.BLANKET_FLOWER, ModBlocks.POTTED_BLANKET_FLOWER, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.RED_BLANKET_FLOWER, ModBlocks.POTTED_RED_BLANKET_FLOWER, BlockStateModelGenerator.CrossType.NOT_TINTED);
 
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.BLOCK_OF_RUBBLE);
 
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.INDIGO_WHITE_VIOLA_TRICOLOR, ModBlocks.POTTED_INDIGO_WHITE_VIOLA_TRICOLOR, BlockStateModelGenerator.TintType.NOT_TINTED);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.WHITE_VIOLA_TRICOLOR, ModBlocks.POTTED_WHITE_VIOLA_TRICOLOR, BlockStateModelGenerator.TintType.NOT_TINTED);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.HONEY_VIOLA_TRICOLOR, ModBlocks.POTTED_HONEY_VIOLA_TRICOLOR, BlockStateModelGenerator.TintType.NOT_TINTED);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.YELLOW_VIOLA_TRICOLOR, ModBlocks.POTTED_YELLOW_VIOLA_TRICOLOR, BlockStateModelGenerator.TintType.NOT_TINTED);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.PURPLE_VIOLA_TRICOLOR, ModBlocks.POTTED_PURPLE_VIOLA_TRICOLOR, BlockStateModelGenerator.TintType.NOT_TINTED);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.PURPLE_CROWN_VIOLA_TRICOLOR, ModBlocks.POTTED_PURPLE_CROWN_VIOLA_TRICOLOR, BlockStateModelGenerator.TintType.NOT_TINTED);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.VIOLA_TRICOLOR, ModBlocks.POTTED_VIOLA_TRICOLOR, BlockStateModelGenerator.TintType.NOT_TINTED);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.PEARL_VIOLET_VIOLA_TRICOLOR, ModBlocks.POTTED_PEARL_VIOLET_VIOLA_TRICOLOR, BlockStateModelGenerator.TintType.NOT_TINTED);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.HONEY_VIOLET_VIOLA_TRICOLOR, ModBlocks.POTTED_HONEY_VIOLET_VIOLA_TRICOLOR, BlockStateModelGenerator.TintType.NOT_TINTED);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.LIGHT_PINK_VIOLA_TRICOLOR, ModBlocks.POTTED_LIGHT_PINK_VIOLA_TRICOLOR, BlockStateModelGenerator.TintType.NOT_TINTED);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.LIGHT_BLUE_VIOLA_TRICOLOR, ModBlocks.POTTED_LIGHT_BLUE_VIOLA_TRICOLOR, BlockStateModelGenerator.TintType.NOT_TINTED);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.BLUE_VIOLA_TRICOLOR, ModBlocks.POTTED_BLUE_VIOLA_TRICOLOR, BlockStateModelGenerator.TintType.NOT_TINTED);
-        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.COBALT_VIOLA_TRICOLOR, ModBlocks.POTTED_COBALT_VIOLA_TRICOLOR, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.INDIGO_WHITE_VIOLA_TRICOLOR, ModBlocks.POTTED_INDIGO_WHITE_VIOLA_TRICOLOR, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.WHITE_VIOLA_TRICOLOR, ModBlocks.POTTED_WHITE_VIOLA_TRICOLOR, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.HONEY_VIOLA_TRICOLOR, ModBlocks.POTTED_HONEY_VIOLA_TRICOLOR, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.YELLOW_VIOLA_TRICOLOR, ModBlocks.POTTED_YELLOW_VIOLA_TRICOLOR, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.PURPLE_VIOLA_TRICOLOR, ModBlocks.POTTED_PURPLE_VIOLA_TRICOLOR, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.PURPLE_CROWN_VIOLA_TRICOLOR, ModBlocks.POTTED_PURPLE_CROWN_VIOLA_TRICOLOR, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.VIOLA_TRICOLOR, ModBlocks.POTTED_VIOLA_TRICOLOR, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.PEARL_VIOLET_VIOLA_TRICOLOR, ModBlocks.POTTED_PEARL_VIOLET_VIOLA_TRICOLOR, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.HONEY_VIOLET_VIOLA_TRICOLOR, ModBlocks.POTTED_HONEY_VIOLET_VIOLA_TRICOLOR, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.LIGHT_PINK_VIOLA_TRICOLOR, ModBlocks.POTTED_LIGHT_PINK_VIOLA_TRICOLOR, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.LIGHT_BLUE_VIOLA_TRICOLOR, ModBlocks.POTTED_LIGHT_BLUE_VIOLA_TRICOLOR, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.BLUE_VIOLA_TRICOLOR, ModBlocks.POTTED_BLUE_VIOLA_TRICOLOR, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        blockStateModelGenerator.registerFlowerPotPlant(ModBlocks.COBALT_VIOLA_TRICOLOR, ModBlocks.POTTED_COBALT_VIOLA_TRICOLOR, BlockStateModelGenerator.CrossType.NOT_TINTED);
 
-        blockStateModelGenerator.registerTintableCross(ModBlocks.SHORT_STINGING_NETTLE, BlockStateModelGenerator.TintType.TINTED);
+                blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.FEATHER_BLOCK);
 
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.FEATHER_BLOCK);
-
-        blockStateModelGenerator.registerTintableCross(ModBlocks.HYDROTHERMAL_VENT, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerTintableCross(ModBlocks.HYDROTHERMAL_VENT, BlockStateModelGenerator.CrossType.NOT_TINTED);
 
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.MICROCLINE);
 
@@ -874,7 +872,7 @@ public class ModModelProvider extends FabricModelProvider {
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.SCORIACEOUS_LAPILLI);
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.PUMICEOUS_LAPILLI);
 
-        blockStateModelGenerator.registerTintableCross(ModBlocks.EMPETRUM, BlockStateModelGenerator.TintType.NOT_TINTED);
+        blockStateModelGenerator.registerTintableCross(ModBlocks.EMPETRUM, BlockStateModelGenerator.CrossType.NOT_TINTED);
 
         chertPool.stairs(ModBlocks.CHERT_STAIRS);
         chertPool.slab(ModBlocks.CHERT_SLAB);
@@ -883,6 +881,10 @@ public class ModModelProvider extends FabricModelProvider {
         polishedChertPool.stairs(ModBlocks.POLISHED_CHERT_STAIRS);
         polishedChertPool.slab(ModBlocks.POLISHED_CHERT_SLAB);
         polishedChertPool.wall(ModBlocks.POLISHED_CHERT_WALL);
+
+        peridotitePool.stairs(ModBlocks.PERIDOTITE_STAIRS);
+        peridotitePool.slab(ModBlocks.PERIDOTITE_SLAB);
+        peridotitePool.wall(ModBlocks.PERIDOTITE_WALL);
 
         peridotiteBricksPool.stairs(ModBlocks.PERIDOTITE_BRICK_STAIRS);
         peridotiteBricksPool.slab(ModBlocks.PERIDOTITE_BRICK_SLAB);
@@ -1116,7 +1118,7 @@ public class ModModelProvider extends FabricModelProvider {
         pearPlanksPool.fenceGate(ModBlocks.PEAR_FENCE_GATE);
         pearPlanksPool.pressurePlate(ModBlocks.PEAR_PRESSURE_PLATE);
         pearPlanksPool.button(ModBlocks.PEAR_BUTTON);
-        blockStateModelGenerator.registerSingleton(ModBlocks.PEAR_LEAVES, TexturedModel.LEAVES);
+
 
         musaPlanksPool.stairs(ModBlocks.MUSA_STAIRS);
         musaPlanksPool.slab(ModBlocks.MUSA_SLAB);
@@ -1131,7 +1133,7 @@ public class ModModelProvider extends FabricModelProvider {
         orangePlanksPool.fenceGate(ModBlocks.ORANGE_FENCE_GATE);
         orangePlanksPool.pressurePlate(ModBlocks.ORANGE_PRESSURE_PLATE);
         orangePlanksPool.button(ModBlocks.ORANGE_BUTTON);
-        blockStateModelGenerator.registerSingleton(ModBlocks.ORANGE_LEAVES, TexturedModel.LEAVES);
+
 
         rowanPlanksPool.stairs(ModBlocks.ROWAN_STAIRS);
         rowanPlanksPool.slab(ModBlocks.ROWAN_SLAB);
@@ -1146,7 +1148,7 @@ public class ModModelProvider extends FabricModelProvider {
         blueMahoePlanksPool.fenceGate(ModBlocks.BLUE_MAHOE_FENCE_GATE);
         blueMahoePlanksPool.pressurePlate(ModBlocks.BLUE_MAHOE_PRESSURE_PLATE);
         blueMahoePlanksPool.button(ModBlocks.BLUE_MAHOE_BUTTON);
-        blockStateModelGenerator.registerSingleton(ModBlocks.BLUE_MAHOE_LEAVES, TexturedModel.LEAVES);
+
         
         mangoPlanksPool.stairs(ModBlocks.MANGO_STAIRS);
         mangoPlanksPool.slab(ModBlocks.MANGO_SLAB);
@@ -1154,8 +1156,8 @@ public class ModModelProvider extends FabricModelProvider {
         mangoPlanksPool.fenceGate(ModBlocks.MANGO_FENCE_GATE);
         mangoPlanksPool.pressurePlate(ModBlocks.MANGO_PRESSURE_PLATE);
         mangoPlanksPool.button(ModBlocks.MANGO_BUTTON);
-        blockStateModelGenerator.registerSingleton(ModBlocks.MANGO_LEAVES, TexturedModel.LEAVES);
-        
+
+
         charoiteBlockPool.stairs(ModBlocks.CHAROITE_STAIRS);
         charoiteBlockPool.slab(ModBlocks.CHAROITE_SLAB);
         charoiteBlockPool.wall(ModBlocks.CHAROITE_WALL);
@@ -1545,17 +1547,17 @@ public class ModModelProvider extends FabricModelProvider {
         pinkAncientBricksPool.stairs(ModBlocks.PINK_ANCIENT_BRICK_STAIRS);
         pinkAncientBricksPool.slab(ModBlocks.PINK_ANCIENT_BRICK_SLAB);
 
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_HOT_PINK_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_CORAL_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_YELLOW_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_BLUE_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_PURPLE_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_INDIGO_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_PINK_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_LIGHT_PINK_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_WHITE_HYACINTH, BlockStateModelGenerator.TintType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_HOT_PINK_HYACINTH, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.CORAL_HYACINTH, ModBlocks.POTTED_CORAL_HYACINTH, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.YELLOW_HYACINTH, ModBlocks.POTTED_YELLOW_HYACINTH, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.BLUE_HYACINTH, ModBlocks.POTTED_BLUE_HYACINTH, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.PURPLE_HYACINTH, ModBlocks.POTTED_PURPLE_HYACINTH, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.INDIGO_HYACINTH, ModBlocks.POTTED_INDIGO_HYACINTH, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.PINK_HYACINTH, ModBlocks.POTTED_PINK_HYACINTH, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.LIGHT_PINK_HYACINTH, ModBlocks.POTTED_LIGHT_PINK_HYACINTH, BlockStateModelGenerator.CrossType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.WHITE_HYACINTH, ModBlocks.POTTED_WHITE_HYACINTH, BlockStateModelGenerator.CrossType.NOT_TINTED);
 
-        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.HOT_PINK_HYACINTH, ModBlocks.POTTED_RED_NEMESIA, BlockStateModelGenerator.TintType.NOT_TINTED);
+        //this.registerTripleFlowerPotPlant(blockStateModelGenerator, ModBlocks.RED_NEMESIA, ModBlocks.POTTED_RED_NEMESIA, BlockStateModelGenerator.CrossType.NOT_TINTED);
     }
 
 
@@ -1567,13 +1569,88 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerator.register(ModItems.ANCIENT_BRICK, Models.GENERATED);
         itemModelGenerator.register(ModItems.ROSE_QUARTZ, Models.GENERATED);
         itemModelGenerator.register(ModItems.CHAROITE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.TWIG, Models.GENERATED);
+        itemModelGenerator.register(ModItems.COBBLE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.COBBLE_BRICK, Models.GENERATED);
+        itemModelGenerator.register(ModItems.TUFFACIOUS_CLAY_BALL, Models.GENERATED);
+        itemModelGenerator.register(ModItems.KAOLINITE_CLAY_CHUNK, Models.GENERATED);
+        itemModelGenerator.register(ModItems.KAOLINITE_BRICK, Models.GENERATED);
+        itemModelGenerator.register(ModItems.HIMALAYAN_SALT, Models.GENERATED);
+        itemModelGenerator.register(ModItems.SALT, Models.GENERATED);
+        itemModelGenerator.register(ModItems.JADE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.RED_RADISH, Models.GENERATED);
+        itemModelGenerator.register(ModItems.BLACK_RADISH, Models.GENERATED);
+        itemModelGenerator.register(ModItems.WHITE_RADISH, Models.GENERATED);
+        itemModelGenerator.register(ModItems.MIXED_RADISH_SEEDS, Models.GENERATED);
+        itemModelGenerator.register(ModItems.RADISH_TOAST, Models.GENERATED);
+        itemModelGenerator.register(ModItems.LEEK, Models.GENERATED);
+        itemModelGenerator.register(ModItems.LEEK_SOUP, Models.GENERATED);
+        itemModelGenerator.register(ModItems.PEAR, Models.GENERATED);
+        itemModelGenerator.register(ModItems.BANANA, Models.GENERATED);
+        itemModelGenerator.register(ModItems.ORANGE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.MANGO, Models.GENERATED);
+        itemModelGenerator.register(ModItems.RED_ROWAN_BERRIES, Models.GENERATED);
+        itemModelGenerator.register(ModItems.YELLOW_ROWAN_BERRIES, Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_AZALEA_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_FLOWERING_AZALEA_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_RED_MUSHROOM_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_DEAD_BUSH_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_ALLIUM_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_RED_TULIP_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_ORANGE_TULIP_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_PINK_TULIP_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_CORNFLOWER_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_LILY_OF_THE_VALLEY_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_WITHER_ROSE_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_SUNFLOWER_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_ROSE_BUSH_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_POPPY_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_LAVENDER_BALL_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_DOG_ROSE_BUSH_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_DARK_WILD_GRASS_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_SKY_BLUE_WALL_IRIS_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_JAPANESE_QUINCE_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_YELLOW_VIOLA_TRICOLOR_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_LIGHT_PINK_VIOLA_TRICOLOR_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_PURPLE_CROWN_VIOLA_TRICOLOR_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_BLUE_HYACINTH_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_INDIGO_HYACINTH_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_WHITE_HYACINTH_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_BLANKET_FLOWER_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_RED_BLANKET_FLOWER_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_EUPHORBIA_X_MARTINI_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_SILVER_VASE_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_WILD_COSMOS_AND_BACHELOR_BUTTONS_POT.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.FANCY_BOXWOOD_POT.asItem(), Models.GENERATED);
+
+        itemModelGenerator.register(ModBlocks.WROUGHT_IRON_FENCE.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.YEW_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.WHITE_PINE_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.SUGAR_MAPLE_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.WARPED_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.SPRUCE_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.OAK_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.MANGROVE_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.JUNGLE_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.DARK_OAK_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.CRIMSON_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.CHERRY_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.BIRCH_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.BAMBOO_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.ACACIA_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.PEAR_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.MUSA_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.ORANGE_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.ROWAN_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.BLUE_MAHOE_FENCING.asItem(), Models.GENERATED);
+        itemModelGenerator.register(ModBlocks.MANGO_FENCING.asItem(), Models.GENERATED);
 
     }
 
-    public final void registerTripleFlowerPotPlant(BlockStateModelGenerator blockStateModelGenerator, Block plantBlock, Block tripleFlowerPotBlock, BlockStateModelGenerator.TintType tintType) {
-        blockStateModelGenerator.registerTintableCross(plantBlock, tintType);
+    public final void registerTripleFlowerPotPlant(BlockStateModelGenerator blockStateModelGenerator, Block plantBlock, Block tripleFlowerPotBlock, BlockStateModelGenerator.CrossType CrossType) {
+        blockStateModelGenerator.registerTintableCross(plantBlock, CrossType);
         TextureMap textureMap = TextureMap.plant(plantBlock);
-        Identifier identifier = tintType.getFlowerPotCrossModel().upload(tripleFlowerPotBlock, textureMap, blockStateModelGenerator.modelCollector);
+        Identifier identifier = CrossType.getFlowerPotCrossModel().upload(tripleFlowerPotBlock, textureMap, blockStateModelGenerator.modelCollector);
         blockStateModelGenerator.blockStateCollector.accept(BlockStateModelGenerator.createSingletonBlockState(tripleFlowerPotBlock, identifier));
     }
 

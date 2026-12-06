@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "antisolarblocks:block/peridotite",
-    "side": "antisolarblocks:block/peridotite",
-    "top": "antisolarblocks:block/peridotite"
-  }
-}

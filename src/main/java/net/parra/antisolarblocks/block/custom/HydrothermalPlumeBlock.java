@@ -46,8 +46,9 @@ public class HydrothermalPlumeBlock extends Block implements FluidDrainable {
     }
 
 
-    protected void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity, ServerWorld serverWorld) {
+    protected void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity) {
         BlockState blockState = world.getBlockState(pos.up());
+        ServerWorld serverWorld = (ServerWorld) world;
         if (blockState.isAir()) {
             entity.onBubbleColumnSurfaceCollision((Boolean)state.get(DRAG));
             if (!world.isClient) {

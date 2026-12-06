@@ -5,14 +5,11 @@ import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
-import net.minecraft.block.BlockState;
-import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.color.world.BiomeColors;
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
 import net.minecraft.client.render.entity.FlyingItemEntityRenderer;
-import net.minecraft.item.BlockItem;
 import net.minecraft.world.biome.FoliageColors;
 import net.minecraft.world.biome.GrassColors;
 import net.parra.antisolarblocks.block.ModBlocks;
@@ -435,449 +432,63 @@ public class AntisolarBlocksClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MANGO_LEAVES, RenderLayer.getCutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MANGO_BEARING_LEAVES, RenderLayer.getCutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MANGO_SAPLING, RenderLayer.getCutout());
-        
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            if (tintIndex == 0) {
-                return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-            } else {
-                return -1;
-            }
-        }, ModBlocks.SMALL_BUSH);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return FoliageColors.getDefaultColor();
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.SMALL_BUSH);
 
+        ColorProviderRegistry.BLOCK.register(
+                (state, world, pos, tintIndex) -> {
+                    if (world == null || pos == null) {
+                        return FoliageColors.DEFAULT;
+                    }
 
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return FoliageColors.getDefaultColor();
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.POTTED_SMALL_BUSH);
+                    return BiomeColors.getFoliageColor(world, pos);
+                },
+                ModBlocks.PEAR_LEAVES,
+                ModBlocks.PEAR_BEARING_LEAVES,
+                ModBlocks.ORANGE_LEAVES,
+                ModBlocks.ORANGE_BEARING_LEAVES,
+                ModBlocks.MANGO_LEAVES,
+                ModBlocks.MANGO_BEARING_LEAVES,
+                ModBlocks.BLUE_MAHOE_LEAVES,
+                ModBlocks.SUGAR_MAPLE_LEAVES,
+                ModBlocks.WHITE_PINE_LEAVES,
+                ModBlocks.SMALL_BUSH,
+                ModBlocks.LARGE_BUSH,
+                ModBlocks.LARGE_DRY_BUSH,
+                ModBlocks.VIRGINIA_CREEPER,
+                ModBlocks.CAMOUFLAGED_POTTED_SMALL_BUSH,
+                ModBlocks.CAMOUFLAGED_POTTED_LARGE_BUSH
+        );
 
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return FoliageColors.getDefaultColor();
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.CAMOUFLAGED_POTTED_SMALL_BUSH);
+        ColorProviderRegistry.BLOCK.register(
+                (state, world, pos, tintIndex) -> {
+                    if (world == null || pos == null) {
+                        return GrassColors.getDefaultColor();
+                    }
 
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return GrassColors.getDefaultColor();
-            }
-            return BiomeColors.getGrassColor(world, pos);
-        }, ModBlocks.CAMOUFLAGED_POTTED_FERN);
+                    return BiomeColors.getGrassColor(world, pos);
+                },
+                ModBlocks.CAMOUFLAGED_FLOWER_POT,
+                ModBlocks.WHITE_PAMPAS_GRASS,
+                ModBlocks.TALL_WHITE_PAMPAS_GRASS,
+                ModBlocks.WEAVERS_BROOM,
+                ModBlocks.LAVENDER_BALL,
+                ModBlocks.DOG_ROSE_BUSH,
+                ModBlocks.TALLER_GRASS,
+                ModBlocks.SHORT_STINGING_NETTLE,
+                ModBlocks.TALL_STINGING_NETTLE,
+                ModBlocks.CAMOUFLAGED_POTTED_FERN
+        );
 
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-        }, ModBlocks.CAMOUFLAGED_FLOWER_POT);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return GrassColors.getDefaultColor();
-            }
-            return BiomeColors.getGrassColor(world, pos);
-        }, ModBlocks.CAMOUFLAGED_FLOWER_POT);
+        ColorProviderRegistry.BLOCK.register(
+                (state, world, pos, tintIndex) -> {
+                    if (world == null || pos == null) {
+                        return -14647248;
+                    }
 
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            if (tintIndex == 0) {
-                return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-            } else {
-                return -1;
-            }
-        }, ModBlocks.LARGE_BUSH);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return FoliageColors.getDefaultColor();
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.LARGE_BUSH);
-
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return FoliageColors.getDefaultColor();
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.CAMOUFLAGED_POTTED_LARGE_BUSH);
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-        }, ModBlocks.COBBLESTONE_PATH);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return GrassColors.getDefaultColor();
-            }
-            return BiomeColors.getGrassColor(world, pos);
-        }, ModBlocks.COBBLESTONE_PATH);
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-                return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-        }, ModBlocks.SUGAR_MAPLE_LEAVES);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return FoliageColors.getDefaultColor();
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.SUGAR_MAPLE_LEAVES);
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-        }, ModBlocks.WHITE_PINE_LEAVES);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return FoliageColors.getDefaultColor();
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.WHITE_PINE_LEAVES);
-
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-        }, ModBlocks.PEAR_LEAVES);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return FoliageColors.getDefaultColor();
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.PEAR_LEAVES);
-
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-        }, ModBlocks.ORANGE_LEAVES);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return FoliageColors.getDefaultColor();
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.ORANGE_LEAVES);
-        
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-        }, ModBlocks.BLUE_MAHOE_LEAVES);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return FoliageColors.getDefaultColor();
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.BLUE_MAHOE_LEAVES);
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-        }, ModBlocks.TALLER_GRASS);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return GrassColors.getDefaultColor();
-            }
-            return BiomeColors.getGrassColor(world, pos);
-        }, ModBlocks.TALLER_GRASS);
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-        }, ModBlocks.SHORT_STINGING_NETTLE);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return GrassColors.getDefaultColor();
-            }
-            return BiomeColors.getGrassColor(world, pos);
-        }, ModBlocks.SHORT_STINGING_NETTLE);
-
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return GrassColors.getDefaultColor();
-            }
-            return BiomeColors.getGrassColor(world, pos);
-        }, ModBlocks.CAMOUFLAGED_POTTED_SHORT_STINGING_NETTLE);
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-        }, ModBlocks.TALL_STINGING_NETTLE);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return GrassColors.getDefaultColor();
-            }
-            return BiomeColors.getGrassColor(world, pos);
-        }, ModBlocks.TALL_STINGING_NETTLE);
-
-
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return FoliageColors.getDefaultColor();
-            }
-            return BiomeColors.getGrassColor(world, pos);
-        }, ModBlocks.WILD_COSMOS_AND_BACHELOR_BUTTONS);
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-                return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-        }, ModBlocks.VIRGINIA_CREEPER);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return FoliageColors.getDefaultColor();
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.VIRGINIA_CREEPER);
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            if (tintIndex == 0) {
-                return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-            } else {
-                return -1;
-            }
-        }, ModBlocks.WEAVERS_BROOM);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                if (tintIndex == 0) {
-                    return GrassColors.getDefaultColor();
-                } else {
-                    return -1;
-                }
-            }
-            return BiomeColors.getGrassColor(world, pos);
-        }, ModBlocks.WEAVERS_BROOM);
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            if (tintIndex == 0) {
-                return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-            } else {
-                return -1;
-            }
-        }, ModBlocks.PEAR_BEARING_LEAVES);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                if (tintIndex == 0) {
-                    return FoliageColors.getDefaultColor();
-                } else {
-                    return -1;
-                }
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.PEAR_BEARING_LEAVES);
-
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            if (tintIndex == 0) {
-                return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-            } else {
-                return -1;
-            }
-        }, ModBlocks.ORANGE_BEARING_LEAVES);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                if (tintIndex == 0) {
-                    return FoliageColors.getDefaultColor();
-                } else {
-                    return -1;
-                }
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.ORANGE_BEARING_LEAVES);
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            if (tintIndex == 0) {
-                return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-            } else {
-                return -1;
-            }
-        }, ModBlocks.MANGO_BEARING_LEAVES);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                if (tintIndex == 0) {
-                    return FoliageColors.getDefaultColor();
-                } else {
-                    return -1;
-                }
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.MANGO_BEARING_LEAVES);
-        
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-        }, ModBlocks.MANGO_LEAVES);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return FoliageColors.getDefaultColor();
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.MANGO_LEAVES);
-        
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            if (tintIndex == 0) {
-                return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-            } else {
-                return -1;
-            }
-        }, ModBlocks.TALL_WHITE_PAMPAS_GRASS);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                if (tintIndex == 0) {
-                    return GrassColors.getDefaultColor();
-                } else {
-                    return -1;
-                }
-            }
-            return BiomeColors.getGrassColor(world, pos);
-        }, ModBlocks.TALL_WHITE_PAMPAS_GRASS);
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            if (tintIndex == 0) {
-                return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-            } else {
-                return -1;
-            }
-        }, ModBlocks.WHITE_PAMPAS_GRASS);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                if (tintIndex == 0) {
-                    return GrassColors.getDefaultColor();
-                } else {
-                    return -1;
-                }
-            }
-            return BiomeColors.getGrassColor(world, pos);
-        }, ModBlocks.WHITE_PAMPAS_GRASS);
-
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            if (tintIndex == 0) {
-                return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-            } else {
-                return -1;
-            }
-        }, ModBlocks.LARGE_DRY_BUSH);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                if (tintIndex == 0) {
-                    return FoliageColors.getDefaultColor();
-                } else {
-                    return -1;
-                }
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.LARGE_DRY_BUSH);
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            if (tintIndex == 0) {
-                return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-            } else {
-                return -1;
-            }
-        }, ModBlocks.LAVENDER_BALL);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                if (tintIndex == 0) {
-                    return FoliageColors.getDefaultColor();
-                } else {
-                    return -1;
-                }
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.LAVENDER_BALL);
-
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                if (tintIndex == 0) {
-                    return FoliageColors.getDefaultColor();
-                } else {
-                    return -1;
-                }
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.FANCY_POTTED_LAVENDER_BALL);
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            BlockState blockState = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
-            if (tintIndex == 0) {
-                return MinecraftClient.getInstance().getBlockColors().getColor(blockState, null, null, tintIndex);
-            } else {
-                return -1;
-            }
-        }, ModBlocks.DOG_ROSE_BUSH);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                if (tintIndex == 0) {
-                    return FoliageColors.getDefaultColor();
-                } else {
-                    return -1;
-                }
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.DOG_ROSE_BUSH);
-
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                if (tintIndex == 0) {
-                    return FoliageColors.getDefaultColor();
-                } else {
-                    return -1;
-                }
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.FANCY_POTTED_DOG_ROSE_BUSH);
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            if (tintIndex == 0) {
-                return -14647248;
-            } else {
-                return -1;
-            }
-        }, ModBlocks.WHITE_LOTUS_FLOWER);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (tintIndex == 0) {
-                if (world != null && pos != null) {
                     return -14647248;
-                } else {
-                    return -9321636;
-                }
-            } else {
-                return -1;
-            }
-        }, ModBlocks.WHITE_LOTUS_FLOWER);
-
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
-            if (tintIndex == 0) {
-                return -14647248;
-            } else {
-                return -1;
-            }
-        }, ModBlocks.PINK_LOTUS_FLOWER);
-        ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (tintIndex == 0) {
-                if (world != null && pos != null) {
-                    return -14647248;
-                } else {
-                    return -9321636;
-                }
-            } else {
-                return -1;
-            }
-        }, ModBlocks.PINK_LOTUS_FLOWER);
-
+                },
+                ModBlocks.PINK_LOTUS_FLOWER,
+                ModBlocks.WHITE_LOTUS_FLOWER
+        );
 
         ParticleFactoryRegistry.getInstance().register(ModParticles.FEATHER_PARTICLE, FeatherParticle.Factory::new);
 

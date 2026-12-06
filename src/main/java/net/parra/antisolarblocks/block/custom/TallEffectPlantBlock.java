@@ -39,7 +39,8 @@ public class TallEffectPlantBlock extends PlantBlock implements Fertilizable {
     }
 
 
-    protected void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity, ServerWorld serverWorld) {
+    protected void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity) {
+        ServerWorld serverWorld = (ServerWorld) world;
         if (!world.isClient && world.getDifficulty() != Difficulty.PEACEFUL) {
             if (entity instanceof LivingEntity livingEntity && !livingEntity.isInvulnerableTo(serverWorld, world.getDamageSources().generic())) {
                 livingEntity.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, 205));
